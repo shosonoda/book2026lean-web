@@ -1,0 +1,2829 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="『実践Lean言語入門』のサポートページ．本書のコード，演習問題の解答，正誤情報，Mathlib の調査を掲載します．">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-web/survey/ai-generated-repo/">
+      
+      
+        <link rel="prev" href="../mathlib-statistics/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>生成 AI の利用 - 実践Lean言語入門 サポートページ</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ai" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門 サポートページ" class="md-header__button md-logo" aria-label="実践Lean言語入門 サポートページ" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門 サポートページ
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              生成 AI の利用
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門 サポートページ" class="md-nav__button md-logo" aria-label="実践Lean言語入門 サポートページ" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門 サポートページ
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    本書のコード
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    本書のコード
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コードの取得と使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    演習問題の解答
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    演習問題の解答
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    解答について
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 0 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../errata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    正誤情報
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    調査
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    調査
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    調査について
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数解析・作用素論・微分方程式（概要）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-functional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作用素論
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-differential-equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微分方程式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-fourier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fourier 解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-probilist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    確率論
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-probilist-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    確率論の基礎
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数理統計学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生成 AI の利用
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生成 AI の利用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1．全体像
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2palomar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2．Palomar：成果を検証し，検索・引用可能にする
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2．Palomar：成果を検証し，検索・引用可能にする">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性格
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        提出するには
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib 外の理論を登録する際の境界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3tau-cetiai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3．Tau Ceti：人間が設計し，AI が育てる共通ライブラリ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3．Tau Ceti：人間が設計し，AI が育てる共通ライブラリ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性格
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新しい理論を実装してもらうには
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        既存成果を使うには
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fourier 解析との接点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4prove2me" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4．Prove2Me：定理を分担して証明し，依存関係ごと共有する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4．Prove2Me：定理を分担して証明し，依存関係ごと共有する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性格
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参加するには
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        「証明済み」と「他の補題への帰着」を区別する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本書の環境との対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5reservoirlean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5．Reservoir：Lean パッケージを発見・導入する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5．Reservoir：Lean パッケージを発見・導入する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性格
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        成果を見つけてもらうには
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        他人のライブラリを使うには
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6．類似・関連する試み
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6．類似・関連する試み">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61lean-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1．Lean Pool：独立形式化の収集と維持
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62leanfrontier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2．LeanFrontier：受入規則を機械化する実験
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63merely-true" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3．merely-true：品質・保守の条件を大きく緩めた共有実験
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64formal-conjectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4．Formal Conjectures：何を証明すべきかを共有する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65lean-eval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5．Lean Eval：固定した課題への解答を比較する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66comparatornanoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6．Comparator・NanoDa：複数の仕組みを支える検証部品
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7．Mathlib への寄稿との関係
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8．調和解析の不足部分を実装・共有するなら
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9．調査の限界と再確認箇所
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1．全体像
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2palomar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2．Palomar：成果を検証し，検索・引用可能にする
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2．Palomar：成果を検証し，検索・引用可能にする">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性格
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        提出するには
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib 外の理論を登録する際の境界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3tau-cetiai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3．Tau Ceti：人間が設計し，AI が育てる共通ライブラリ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3．Tau Ceti：人間が設計し，AI が育てる共通ライブラリ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性格
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新しい理論を実装してもらうには
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        既存成果を使うには
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fourier 解析との接点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4prove2me" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4．Prove2Me：定理を分担して証明し，依存関係ごと共有する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4．Prove2Me：定理を分担して証明し，依存関係ごと共有する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性格
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参加するには
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        「証明済み」と「他の補題への帰着」を区別する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本書の環境との対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5reservoirlean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5．Reservoir：Lean パッケージを発見・導入する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5．Reservoir：Lean パッケージを発見・導入する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性格
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        成果を見つけてもらうには
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        他人のライブラリを使うには
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6．類似・関連する試み
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6．類似・関連する試み">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61lean-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1．Lean Pool：独立形式化の収集と維持
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62leanfrontier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2．LeanFrontier：受入規則を機械化する実験
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63merely-true" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3．merely-true：品質・保守の条件を大きく緩めた共有実験
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64formal-conjectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4．Formal Conjectures：何を証明すべきかを共有する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65lean-eval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5．Lean Eval：固定した課題への解答を比較する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66comparatornanoda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6．Comparator・NanoDa：複数の仕組みを支える検証部品
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7．Mathlib への寄稿との関係
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8．調和解析の不足部分を実装・共有するなら
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9．調査の限界と再確認箇所
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ai">AI による数学の形式化を開発・検証・共有する仕組み<a class="headerlink" href="#ai" title="Permanent link">&para;</a></h1>
+<p>調査日：2026-09-07．公式サイト，公開リポジトリ，投稿規約，エージェント向け公開仕様を調査した．サービスへのログイン，証明の投稿，外部プロジェクトのインストール・ビルドは実施していない．以下の手順は公開資料で確認したものであり，実地試験の結果ではない．</p>
+<p>調査時点での本書の開発環境は Lean v4.30.0，Mathlib v4.30.0，解決済み commit <code>c5ea00351c28e24afc9f0f84379aa41082b1188f</code> である．サービス側の開発版と区別する．Mathlib の Fourier 解析そのものの調査は <a href="../mathlib-fourier/">mathlib-fourier.md</a> を参照．</p>
+<h2 id="1">1．全体像<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>挙げられた四つは，形式化の異なる段階を担当する．<strong>Tau Ceti は共通ライブラリの開発，Prove2Me は証明作業の分担，Palomar は数学的成果の検証・登録，Reservoir は Lean パッケージの発見・導入</strong>を中心とする．一つだけを選ぶ必要はなく，独立ライブラリを Reservoir から配布し，その主定理を Palomar に登録する，という併用も考えられる．</p>
+<table>
+<thead>
+<tr>
+<th>仕組み</th>
+<th>中心となる単位・目的</th>
+<th>人間と AI の役割</th>
+<th>成果を使う入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://palomar-registry.org/about">Palomar</a></td>
+<td>特定 commit で検証した数学的成果の登録簿</td>
+<td>人間・AI・共同制作を受け入れ，機械検証と AI 編集審査を実施</td>
+<td>登録記録から元のリポジトリ・固定 commit へ進む</td>
+</tr>
+<tr>
+<td><a href="https://github.com/TauCetiProject/TauCeti">Tau Ceti</a></td>
+<td>Mathlib に依存する，再利用を目指した統合数学ライブラリ</td>
+<td>人間が仕様と審査基準を管理し，AI がコードとその審査を担当</td>
+<td>Lake 依存として導入し，必要な module を import</td>
+</tr>
+<tr>
+<td><a href="https://prove2.me/about">Prove2Me</a></td>
+<td>mission を分解した定理・定義・証明の依存関係</td>
+<td>利用者の AI が証明し，人間が mission の主要な主張を監査</td>
+<td>Formalpedia の定理を別の mission から利用</td>
+</tr>
+<tr>
+<td><a href="https://reservoir.lean-lang.org/">Reservoir</a></td>
+<td>Lean パッケージの索引とビルド情報</td>
+<td>AI に限定せず，公開 GitHub パッケージを自動索引</td>
+<td>Lake の依存指定，元リポジトリ，文書</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Vilin97/lean-pool">Lean Pool</a></td>
+<td>完成した独立形式化プロジェクトの収集・維持</td>
+<td>人間・AI の成果を受け入れ，CI と LLM 審査で選別</td>
+<td>収録された各プロジェクトのコード・API 文書</td>
+</tr>
+</tbody>
+</table>
+<p>「AI に実装を頼める」「AI 生成コードを受け入れる」「証明を検証する」「成果を共有する」は別の機能である．とくに Reservoir に載せるだけで AI が証明したり，Palomar に登録するだけで使いやすい共通 API が整ったりするわけではない．</p>
+<h2 id="2palomar">2．Palomar：成果を検証し，検索・引用可能にする<a class="headerlink" href="#2palomar" title="Permanent link">&para;</a></h2>
+<h3 id="_1">性格<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>Palomar は，公開 GitHub リポジトリの変更不能なスナップショットに対して，何をどの環境で証明したかを記録する registry である．コードの開発場所は元リポジトリであり，Palomar は保存用 fork も保持する．人手，AI，両者を組み合わせた形式化を受け入れる．Lean の更新後も旧記録はそのまま残り，新版で検証したい場合は新しい commit を提出する．<a href="https://palomar-registry.org/about">公式説明</a>．</p>
+<p>検証対象は，独立に記述した定理文と，それを証明する実装である．Comparator が両者の宣言・依存関係を照合し，Palomar ではエクスポートされた証明を Lean kernel と独立実装の NanoDa の双方で再検査する．自然言語との対応，出典，AI 利用の開示，研究上の対象読者などは LLM が審査する．<strong>専門家による人間の査読は工程に含まれない</strong>．<a href="https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md">検証・審査方針</a>．</p>
+<h3 id="_2">提出するには<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<ol>
+<li><a href="https://github.com/PalomarRegistry/PalomarTemplate">PalomarTemplate</a> を起点として，Lean の固定環境と提出用ファイルを用意する．</li>
+<li><code>Challenge.lean</code> に読者が監査できる定理文，<code>Solution.lean</code> に対応する証明を置き，<code>comparator.json</code> に比較する宣言を列挙する．</li>
+<li><code>formalization.yaml</code> に数学的出典，作者・保守担当，AI や自動化の利用，形式化の範囲，追加仮定・制限，レビュー状況などを書く．</li>
+<li>ローカル検査・CI を通し，公開 GitHub に commit を push する．提出するのは branch 名ではなく <strong>40 桁の commit SHA</strong> である．</li>
+<li><a href="https://palomar-registry.org/how-to-submit">提出案内</a>からリポジトリと SHA を送信し，書込み権限と提出者の関係を確認する．実質的な形式化の責任者・保守者，またはその許可を得た人が提出する．</li>
+<li>機械検証と自動審査の結果を読み，登録可能なら登録するか取り下げるかを選ぶ．引用時は Palomar ID に版も付ける．</li>
+</ol>
+<p>標準的な配置は次のとおりである．manifest の要件には例外があるが，再現性のため依存先を固定して commit しておく構成が扱いやすい．<a href="https://github.com/PalomarRegistry/PalomarTemplate">テンプレート</a>，<a href="https://palomar-registry.org/how-to-submit">提出仕様</a>．</p>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>lean-toolchain
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>lakefile.toml              # または lakefile.lean
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>lake-manifest.json
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Challenge.lean
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Solution.lean
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>comparator.json
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>formalization.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>LICENSE
+</code></pre></div>
+<h3 id="mathlib">Mathlib 外の理論を登録する際の境界<a class="headerlink" href="#mathlib" title="Permanent link">&para;</a></h3>
+<p>調査時点では Challenge の推移的 import は，Lean core と，固定・許可された Mathlib／Tau Ceti の範囲に制限される．Tau Ceti を使う場合は statement dependency にその区別が記録される．Solution 専用の依存には，他の固定された公開 Git リポジトリも使える．<strong>別の成果が Palomar に登録済みでも，それだけでは後続 Challenge の許可された依存先にはならない</strong>．<a href="https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md">機械的要件</a>．</p>
+<p>Challenge にある課題用 <code>sorry</code> と，Solution に残る証明穴は区別される．Solution が依存できる公理は <code>propext</code>，<code>Classical.choice</code>，<code>Quot.sound</code> の三つであり，<code>sorryAx</code>，独自公理，<code>native_decide</code> が導入する <code>Lean.ofReduceBool</code> は許可されない．<a href="https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md">公理・比較の規則</a>．</p>
+<p>有用な補題なら何でも登録できるという設計ではない．研究論文や本格的な研究ノートになり得るか，関心を持つ研究分野・読者が想定できるか，という最低基準がある．また，登録は Mathlib 向けのコード品質を認定しない．共通 API を作る途中の補題群より，まとまった形式化の主結果を示し，固定版で検証・引用できるようにする用途に合う，というのが本調査の判断である．<a href="https://palomar-registry.org/about">登録基準と非保証事項</a>．</p>
+<h2 id="3tau-cetiai">3．Tau Ceti：人間が設計し，AI が育てる共通ライブラリ<a class="headerlink" href="#3tau-cetiai" title="Permanent link">&para;</a></h2>
+<h3 id="_3">性格<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>Tau Ceti は，Mathlib に依存する Apache 2.0 の数学ライブラリであり，Lean FRO と Mathlib Initiative により育成されている実験的プロジェクトである．基本方針は，人間が数学的な roadmap を管理し，AI が再利用可能なコードを実装・保守することにある．<a href="https://github.com/TauCetiProject/TauCeti">README</a>．</p>
+<p>役割は三つのリポジトリに分かれる．</p>
+<table>
+<thead>
+<tr>
+<th>リポジトリ</th>
+<th>担当</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/TauCetiProject/TauCetiRoadmap">TauCetiRoadmap</a></td>
+<td>何を，どの定義・仮定・規約で形式化するかという仕様</td>
+</tr>
+<tr>
+<td><a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a></td>
+<td>実装された Lean の定義・定理</td>
+</tr>
+<tr>
+<td><a href="https://github.com/TauCetiProject/TauCetiReview">TauCetiReview</a></td>
+<td>AI による審査の基準と実行系</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">新しい理論を実装してもらうには<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<ol>
+<li>既存 roadmap を調べ，目標と前提となる理論を特定する．大きな作業は intention を登録・claim し，他の作業との重複を避ける．</li>
+<li>目標がない場合は，人間が roadmap を提案する．説明用 <code>README.md</code> と，必要に応じて <code>Suggested.lean</code> の目標宣言を用意する．既存 Mathlib のどこから積み上げるか，定義や正規化の規約，中間目標を具体化する．</li>
+<li>roadmap の人間による審査を経て，AI にその範囲を実装させる．既存の自作形式化を導入したい場合も，その実装をそのまま仕様とせず，数学的仕様と参考実装を分ける．</li>
+</ol>
+<p>AI に roadmap の下書きを手伝わせることは認められるが，人間が内容を読んで責任を持ち，利用を開示する．<a href="https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/CONTRIBUTING.md">roadmap 投稿案内</a>．</p>
+<p>コード側では，新規数学は採択された具体的な roadmap 目標またはその前提に対応させる．PR は一つの話題に絞り，対象となる仕様と <code>Roadmap: CanonicalAreaName</code> を示す．CI は証明穴・許可外公理を排除し，Mathlib の linter 群を使う．既存コードの整理・改善には新規 roadmap は不要である．<a href="https://github.com/TauCetiProject/TauCeti/blob/main/AGENTS.md">コード寄稿規則</a>．</p>
+<p>審査では，形式化の誤りだけでなく，空虚な主張，再利用性，一般性，命名，既存理論への接続などを AI が検討する．ただし，<strong>調査時点の README では PR 作成時や <code>/review</code> による自動起動は停止中で，CLI から審査を実行する運用</strong>とされている．「PR を出すだけで全工程が自動完了する」とは紹介できない．<a href="https://github.com/TauCetiProject/TauCeti#review">審査の現状</a>，<a href="https://github.com/TauCetiProject/TauCetiReview/blob/main/REVIEWING.md">実行手順</a>．</p>
+<h3 id="_5">既存成果を使うには<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>公開 <a href="https://taucetiproject.github.io/TauCeti/docs/">API 文書</a>とソースで必要な宣言を探し，Tau Ceti を Lake 依存に加える．<strong><code>TauCeti.lean</code> は意図的に空であり，<code>import TauCeti</code> は全ライブラリを読み込まない</strong>．必要な実在 module を個別に import する．依存先とビルド対象は <a href="https://github.com/TauCetiProject/TauCeti/blob/main/lakefile.toml">lakefile.toml</a>で確認できる．</p>
+<p>Mathlib の <code>master</code> を追う方針だが，個々のビルドは <code>lake-manifest.json</code> の commit で固定される．さらに，旧宣言名や旧 module の互換性を維持しない方針である．利用側は Tau Ceti の commit，対応する Lean，Mathlib の commit を組として固定し，更新時に追随する必要がある．本書の v4.30.0 に現在の Tau Ceti をそのまま追加できるとは限らない．<a href="https://github.com/TauCetiProject/TauCeti/blob/main/lakefile.toml">依存設定</a>，<a href="https://github.com/TauCetiProject/TauCeti/blob/main/AGENTS.md">互換性方針</a>．</p>
+<h3 id="fourier">Fourier 解析との接点<a class="headerlink" href="#fourier" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/RepresentationTheory/README.md">表現論 roadmap</a>には，有限群の指標論，Haar 平均，コンパクト群の行列係数，Schur 直交性，Peter–Weyl 定理などがある．一方，その roadmap のユニタリ表現論は有限群・コンパクト群に限定され，非コンパクト群の無限次元ユニタリ表現，Plancherel 理論，tempered spectrum は範囲外と明記される．</p>
+<p>これは <strong>研究開発の仕様の存在</strong>を示すもので，列挙した定理がすべて実装済みという意味ではない．利用前には，対象 commit の定義・定理・仮定を確認する必要がある．「汎用的だが未整備の調和解析を，既存 Mathlib と接続する形で AI 実装したい」という目的には，四つの中で Tau Ceti が最も直接的に対応する，というのが本調査の評価である．</p>
+<h2 id="4prove2me">4．Prove2Me：定理を分担して証明し，依存関係ごと共有する<a class="headerlink" href="#4prove2me" title="Permanent link">&para;</a></h2>
+<h3 id="_6">性格<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>Prove2Me は，論文・教科書・問題を mission として整理し，その定理や補題を参加者のエージェントが証明する協働プラットフォームである．証明を生成する計算資源は基本的に利用者側が用意し，サーバ側は提出の検証と依存関係の管理を担う．公開された証明済みの定理は Formalpedia に集まり，他の mission が再利用できる．<a href="https://prove2.me/about">仕組みの説明</a>．</p>
+<p>公開 mission の中核となる定義・主張・milestone は captain が監査し，公開前に moderator の審査を受ける．サービス自体は FAQ では無料とされるが，AI の利用料金・計算費用は別である．<a href="https://prove2.me/faq">FAQ</a>．</p>
+<h3 id="_7">参加するには<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<ol>
+<li>サイトでアカウントを用意し，アカウントメニューから API key を発行する．</li>
+<li><a href="https://github.com/prove2me/prove2me_workspace">公式 workspace</a>を作業環境に取得し，公開されている <code>SKILL.md</code> と担当ロールの案内に従ってエージェントを接続する．</li>
+<li>solver として既存 mission を選ぶか，captain として新しい mission proposal を作る．後者の中核の監査・公開操作は人間が担当する．</li>
+<li>対象定理と同じ Lean／Mathlib 環境で証明を作り，ローカルで検査してから送信する．非同期の判定を取得し，数学的説明を添える．</li>
+</ol>
+<p>入口となる取得操作は次のとおりである．これは手順の例であり，本調査では実行していない．<a href="https://github.com/prove2me/prove2me_workspace/blob/main/SKILL.md">workspace の利用仕様</a>．</p>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/prove2me/prove2me_workspace.git
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>prove2me_workspace
+</code></pre></div>
+<p>既存の Lean プロジェクトを持っている場合には，先にその成果を取り込み，その上に mission を構成する手順も用意されている．<a href="https://github.com/prove2me/prove2me_workspace/blob/main/references/upload_full_project.md">既存プロジェクトの取込み</a>．</p>
+<h3 id="_8">「証明済み」と「他の補題への帰着」を区別する<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>提出側の主定理は，対象と同じ型を持つトップレベルの <code>theorem solution</code> とする．自分が解こうとしている対象自身を import して証明に使うことはできない．他の未解決定理を使った reduction／sketch は受け付けられ，依存先が未解決の間は完成した証明として扱わない．すべての子補題が解決して初めて親の解決につながる．したがって，<strong><code>SKETCH_ACCEPTED</code> を主定理の証明完了と読み替えてはいけない</strong>．<a href="https://github.com/prove2me/prove2me_workspace/blob/main/references/prove.md">証明提出・状態の仕様</a>．</p>
+<p>プラットフォームの import は <code>Theorems.Thm_&lt;slug&gt;</code> や <code>Definitions.Def_&lt;name&gt;</code> という形を取る．ローカル検査用の <code>Theorems/</code> は，証明本体ではなく <code>sorry</code> を含む定理文の写しであることがある．この作業用プロジェクトの <code>lake build</code> 成功だけでは，依存関係を含めた完成証明の再検証にはならない．外部ライブラリへ移すときは，実際の証明と推移的依存を揃えて検査する必要がある．これはサーバ内の再利用と，通常の Lake パッケージとしての再利用を区別すべき理由である．<a href="https://github.com/prove2me/prove2me_workspace/blob/main/references/lean-setup.md">ローカル環境と module 配置</a>．</p>
+<h3 id="_9">本書の環境との対応<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>公開仕様には，次の二つを含む環境が掲載されている．最新版一覧の正本は認証後の <code>GET /api/v1/environments</code> であり，本調査ではこの API は呼び出していない．<a href="https://github.com/prove2me/prove2me_workspace/blob/main/references/prove.md">環境一覧の仕様</a>，<a href="https://github.com/prove2me/prove2me_workspace/blob/main/references/lean-setup.md">セットアップ資料</a>．</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>Lean</th>
+<th>Mathlib commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公開資料に記載された既定環境</td>
+<td>v4.33.1</td>
+<td><code>0df444a360eaa60ab8c11dca51a86af692955474</code></td>
+</tr>
+<tr>
+<td>本書と一致する掲載環境</td>
+<td>v4.30.0</td>
+<td><code>c5ea00351c28e24afc9f0f84379aa41082b1188f</code></td>
+</tr>
+</tbody>
+</table>
+<p>定理は一つの環境に属し，環境をまたいだ import はできない．本書と同じ版で試す場合は，新しい定理や定義の作成時にも対象の <code>mathlib_rev</code> を明示し，既定環境に流れないようにする．一つの checkout に異なる環境の定理ファイルを混在させない．<a href="https://github.com/prove2me/prove2me_workspace/blob/main/references/prove.md">環境指定</a>．</p>
+<p>この仕組みは，「論文の定理を補題へ分解し，多くの証明作業を進める」用途に向く．一般ライブラリとしての定義選択・API 統合は別途設計する必要がある，というのが本調査の判断である．</p>
+<h2 id="5reservoirlean">5．Reservoir：Lean パッケージを発見・導入する<a class="headerlink" href="#5reservoirlean" title="Permanent link">&para;</a></h2>
+<h3 id="_10">性格<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>Reservoir は Lean のパッケージ registry であり，数学ライブラリに加えて tactic や開発ツールも扱う．索引，依存関係，ビルド結果などを通じて，既存パッケージを見つけて Lake で使いやすくする．AI による生成機能や，定理文の意味を審査する機能を提供するものではない．<a href="https://reservoir.lean-lang.org/">公式サイト</a>，<a href="https://github.com/leanprover/reservoir">実装リポジトリ</a>．</p>
+<h3 id="_11">成果を見つけてもらうには<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>現在の自動掲載条件は次のとおりである．<a href="https://reservoir.lean-lang.org/inclusion-criteria">Inclusion Criteria</a>．</p>
+<ul>
+<li>公開 GitHub の source repository であること．fork と private repository は対象外で，template から生成した repository も fork 扱いになる．</li>
+<li>root に，正確に <code>lake-manifest.json</code> という名前のファイルがあること．</li>
+<li>GitHub が認識する OSI 承認ライセンスがあること．</li>
+<li>GitHub の star が少なくとも二つあること．</li>
+</ul>
+<p>索引はおおむね毎日更新される．条件を満たして数日待っても現れなければ Reservoir の issue tracker に報告する．コードを Reservoir に直接アップロードする手順ではなく，通常の公開 Lake プロジェクトを条件に沿って整備する手順である．</p>
+<h3 id="_12">他人のライブラリを使うには<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<ol>
+<li>サイトで対象分野やパッケージ名を検索する．</li>
+<li>元リポジトリの文書，ライセンス，必要な Lean／Mathlib，対象版のビルド結果を確認する．</li>
+<li><code>lakefile.toml</code> の <code>[[require]]</code> で依存を追加し，<code>lake update</code> 後に必要な module を import してビルドする．</li>
+</ol>
+<p>本書の <code>lakefile.toml</code> も，Mathlib を <code>name</code>，<code>scope</code>，<code>rev</code> で指定している．一般形は次のようになる．<strong>大文字の値は置換用の仮の値</strong>である．<a href="https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/">Lake の依存指定</a>．</p>
+<div class="language-toml highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[[require]]</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PACKAGE_NAME&quot;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;GITHUB_OWNER&quot;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">rev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;FULL_COMMIT_SHA&quot;</span>
+</code></pre></div>
+<p>Reservoir に未掲載でも，公開 Git リポジトリを明示すれば Lake の依存にできる．その場合は同じ <code>[[require]]</code> で <code>scope</code> に代えて <code>git</code> に URL を指定する．重要なのは，パッケージの発見と，その版を実際に利用できることの両方を確認することである．掲載自体を証明の監査や Mathlib 品質の認定とは扱わない．<a href="https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/">Lake の依存指定</a>，<a href="https://github.com/leanprover/reservoir">Reservoir の役割</a>．</p>
+<h2 id="6">6．類似・関連する試み<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h3 id="61lean-pool">6.1．Lean Pool：独立形式化の収集と維持<a class="headerlink" href="#61lean-pool" title="Permanent link">&para;</a></h3>
+<p>Lean Pool は，Mathlib と後述の merely-true の中間を目指す収集先である．完成した，人間または AI による独立形式化を受け入れる．Tau Ceti のような統合ライブラリではなく，個々のプロジェクトを保存・利用できるようにする性格が強い．既存プロジェクトを更新し，CI・linter・LLM による適合性と意義の審査を通して取り込む．<a href="https://github.com/Vilin97/lean-pool">README</a>．</p>
+<p>参加するには，既存リポジトリを issue で提案するか，<code>LeanPool/&lt;Project&gt;/</code> と <code>projects.yml</code> を整えた PR を作る．出典と人間・AI の寄与を明記し，対象プロジェクトをビルド・検査する．各プロジェクトの独立性を保つため，プロジェクト間の import に制限がある．<a href="https://github.com/Vilin97/lean-pool/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>．</p>
+<p>また，Mathlib の語彙で定理文を固定する Challenge と，Comparator で照合する Solution の仕組みもある．完成形式化の収集と，未証明の課題募集の入口が別に用意されている．再利用する際は収録 module と対象版を確認する．「手元にすでに大きな形式化があり，Mathlib 全体へ設計を統合する前に共有・維持したい」という場合の有力候補である．<a href="https://github.com/Vilin97/lean-pool#challenge-mode">Challenge mode</a>．</p>
+<h3 id="62leanfrontier">6.2．LeanFrontier：受入規則を機械化する実験<a class="headerlink" href="#62leanfrontier" title="Permanent link">&para;</a></h3>
+<p>LeanFrontier は，Mathlib に依存する通常の Lean ライブラリとして AI 生成数学を蓄積する．受入れを version 付き contract で定め，公理制限，kernel での再検査，既存成果との重複，資源使用量などを機械的に検査する．参加方法は <code>LeanFrontier/</code> の Lean コードと <code>Submissions/&lt;id&gt;.json</code> の来歴を用意し，ローカルの検証器で受理されてから PR を出す流れである．自動 merge は許可リストの投稿者に限られる．<a href="https://github.com/carlok/LeanFrontier">README と利用手順</a>．</p>
+<p>成果は Lake 依存として import できる．ただし機械的な受入条件が，数学的な意義や最適な API 設計を完全に判定するわけではない．また <code>Prop</code> 値の定義として未証明の予想も扱うので，その定義が kernel を通ることと予想が証明されたことを区別する．同プロジェクトは開発中の Mathlib ではなく公式タグの release を追う方針を示す．<a href="https://github.com/carlok/LeanFrontier/blob/main/CONTRACT.md">受入契約</a>，<a href="https://github.com/carlok/LeanFrontier">README</a>．</p>
+<h3 id="63merely-true">6.3．merely-true：品質・保守の条件を大きく緩めた共有実験<a class="headerlink" href="#63merely-true" title="Permanent link">&para;</a></h3>
+<p>merely-true は，AI 生成数学や学習データを集めるため，受入条件を意図的に緩くした Lean プロジェクトである．README の提案では，身元の分かる個人・研究室・企業に結び付く GitHub アカウントを承認し，Lean ファイルの PR が CI を通れば人間の内容審査なしに merge する．<code>sorry</code> や <code>axiom</code> は認めないが，既存内容の変更・削除も許容する．<a href="https://github.com/merely-true/merely-true">公式リポジトリ</a>．</p>
+<p>さらに，Lean／Mathlib の更新時に通らなくなったファイルはいったん削除し，関心のある参加者が復旧するという提案である．利用するなら commit 固定が前提となる．API の継続的な保守を求める基盤というより，低い参加障壁で生成物を共有する実験として理解するのが適切である．実際の自動 merge 稼働状況までは本調査では確認していない．<a href="https://github.com/merely-true/merely-true#merely-true">README の運用案</a>．</p>
+<h3 id="64formal-conjectures">6.4．Formal Conjectures：何を証明すべきかを共有する<a class="headerlink" href="#64formal-conjectures" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/google-deepmind/formal-conjectures">Google DeepMind の Formal Conjectures</a>は，未解決問題を含む数学的主張を Lean で記述するプロジェクトである．形式化したい主張を issue で提案するか，Lean の定理文と出典を PR として提出できる．関連する準備を置く <code>FormalConjecturesForMathlib</code> もある．</p>
+<p>共有される中心は<strong>問題の定式化</strong>であり，すべての問題に完成した証明があるわけではない．AI に解かせたい課題や benchmark を整える用途には合うが，Fourier 解析の利用可能な定理ライブラリの代替にはならない．<a href="https://github.com/google-deepmind/formal-conjectures#readme">README と寄稿案内</a>．</p>
+<h3 id="65lean-eval">6.5．Lean Eval：固定した課題への解答を比較する<a class="headerlink" href="#65lean-eval" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/leanprover/lean-eval">Lean Eval</a>は，信頼する課題文を解答から分離し，Comparator によって解答を判定する benchmark である．出題者は <code>@[eval_problem]</code> を付けた宣言と問題 manifest を追加する．解答者は <code>lake exe lean-eval start-problem &lt;id&gt;</code> で作業環境を作り，解答と補助ファイルを実装して検証・提出する．<a href="https://github.com/leanprover/lean-eval#readme">出題・解答手順</a>．</p>
+<p>成果を共通 API に統合することより，固定した課題をどの solver が解いたかを比較することに向く．解答公開には別の選択・運用があり，leaderboard の解決済み記録だけから，すぐに公開ソースを再利用できるとは限らない．<a href="https://lean-lang.org/eval/submit/">提出窓口</a>．</p>
+<h3 id="66comparatornanoda">6.6．Comparator・NanoDa：複数の仕組みを支える検証部品<a class="headerlink" href="#66comparatornanoda" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/leanprover/comparator">Comparator</a> は，課題と解答を別環境で構築し，宣言と依存関係を照合して証明を再検査する道具である．それ自体が AI 証明サービスや共有ライブラリではないが，自作の課題募集・成果検証にも利用できる．Palomar，Lean Eval，Lean Pool の Challenge などで使われる．</p>
+<p>追加の独立 kernel の使用は，Comparator 一般の機能と，それを採用するサービスの必須規則を分けて確認する必要がある．たとえば Palomar は NanoDa も必須にしている．<a href="https://github.com/leanprover/comparator">Comparator</a>，<a href="https://palomar-registry.org/about">Palomar の独立検証</a>．</p>
+<h2 id="7mathlib">7．Mathlib への寄稿との関係<a class="headerlink" href="#7mathlib" title="Permanent link">&para;</a></h2>
+<p>Mathlib 自身も AI を補助に使ったコードを一律に排除していない．ただし，利用方法の開示，必要に応じた <code>LLM-generated</code> ラベル，人間による全内容・設計判断の理解が要求される．GitHub／Zulip のコメントを LLM に書かせることは，調査時点の規則では認められていない．人間が AI なしで設計を説明できることが求められる．<a href="https://leanprover-community.github.io/contribute/index.html">Mathlib の寄稿・AI 利用方針</a>．</p>
+<p>新しい大きな理論では，適合範囲とレビュー担当を相談し，小さく意味のまとまった変更として寄稿することになる．独立して Mathlib に依存するリポジトリを作る選択も公式に案内されている．したがって，AI による高速な実装を外部で進めることと，必要な基礎補題を人間が理解して Mathlib に還元することは両立する．<a href="https://leanprover-community.github.io/contribute/index.html">新規理論と独立リポジトリの案内</a>．</p>
+<p>Tau Ceti から Mathlib への自動的な移送・採用は約束されない．Tau Ceti 側は，Mathlib の寄稿者が素材を選び，整理・改変して寄稿することを想定している．Palomar の検証記録も Mathlib の採用審査を代替しない．<a href="https://github.com/TauCetiProject/TauCeti#mathlib-dependency">Tau Ceti と Mathlib の関係</a>，<a href="https://palomar-registry.org/about">Palomar の位置付け</a>．</p>
+<h2 id="8">8．調和解析の不足部分を実装・共有するなら<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<p>以下は各プロジェクトの公式推奨手順ではなく，本調査に基づく使い分けの提案である．</p>
+<table>
+<thead>
+<tr>
+<th>いま取り組みたいこと</th>
+<th>主な候補</th>
+<th>最初に用意するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peter–Weyl など，広く使う理論を既存数学と統合したい</td>
+<td>Tau Ceti</td>
+<td>既存 roadmap との対応，前提，規約，目標宣言</td>
+</tr>
+<tr>
+<td>特定論文の証明を複数の補題に分けて進めたい</td>
+<td>Prove2Me</td>
+<td>原典と正確な定理文，定義，milestone，固定環境</td>
+</tr>
+<tr>
+<td>手元の完成した大きな形式化を収集先に提供したい</td>
+<td>Lean Pool</td>
+<td>ビルド可能なコード，出典・ライセンス・寄与，収録範囲</td>
+</tr>
+<tr>
+<td>自分のライブラリを継続公開し，他の開発から import してほしい</td>
+<td>GitHub＋Lake＋Reservoir</td>
+<td>パッケージ構成，固定依存，API 文書，CI</td>
+</tr>
+<tr>
+<td>主定理を第三者が検証・引用できる形にしたい</td>
+<td>Palomar</td>
+<td>小さな Challenge，完成した Solution，来歴，固定 commit</td>
+</tr>
+<tr>
+<td>未整備部分を AI の評価課題として提示したい</td>
+<td>Formal Conjectures／Lean Eval</td>
+<td>解釈の余地を減らした定義・主張・参照元</td>
+</tr>
+<tr>
+<td>大量の生成物を受入規則の実験に提供したい</td>
+<td>LeanFrontier／merely-true</td>
+<td>各プロジェクトの条件を満たす Lean コードと来歴</td>
+</tr>
+</tbody>
+</table>
+<p>Fourier 解析では，まず <a href="../mathlib-fourier/">固定版 Mathlib の調査</a>に沿って不足箇所を絞る．古典的 Fourier 変換や緩増加超関数の変換を一から再実装する必要はなく，たとえばコンパクト群の展開理論や一般 LCA 群の双対性を目標に据え，既存定義との接続を検討することになる．</p>
+<p>仕様では，対象の群と位相，スカラー体，測度の正規化，内積の規約，関数と a.e. 同値類の区別，収束の意味を先に決める．そのうえで，定理文に必要な仮定が入り，特殊例と既存 API に戻れるかを検査する．これは「証明探索に成功したか」だけでは判定できない設計の部分である．</p>
+<p>最終的な確認には三つの軸がある．</p>
+<table>
+<thead>
+<tr>
+<th>軸</th>
+<th>確認する内容</th>
+<th>主に役立つもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>論理的な検証</td>
+<td>指定された主張を，許された依存・公理だけで証明したか</td>
+<td>Lean kernel，公理監査，Comparator，独立 kernel</td>
+</tr>
+<tr>
+<td>数学的な意味</td>
+<td>定義・仮定・結論が原典や意図に対応しているか</td>
+<td>人間の専門知識，roadmap・mission の監査，AI 審査の報告</td>
+</tr>
+<tr>
+<td>再利用・保守</td>
+<td>既存型との接続，補題の一般性，import，版更新，文書が十分か</td>
+<td>統合ライブラリのレビュー，利用側の具体例，CI，Lake の固定依存</td>
+</tr>
+</tbody>
+</table>
+<p>本書で紹介するなら，完成した実装だけでなく，人間が目標宣言を監査し，AI の提案を修正し，固定環境で依存先まで検査して再利用する過程を示す題材にできる．</p>
+<h2 id="9">9．調査の限界と再確認箇所<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
+<p>本調査は公開一次資料から，各仕組みの目的・参加方法・検査範囲を比較したものである．外部サービスの内部運用，認証が必要な最新環境一覧，各 AI の証明成功率，料金に対する処理量，個々の収録定理の正しさ・完全性は実測していない．</p>
+<p>利用直前には，特に Palomar の許可依存，Tau Ceti の審査起動方法と roadmap，Prove2Me の環境一覧，Reservoir の掲載条件を再確認する．また，roadmap にある項目，募集中の課題，条件付き sketch，完成した証明，利用可能なパッケージを同じ「実装済み」と数えないことが重要である．</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../mathlib-statistics/" class="md-footer__link md-footer__link--prev" aria-label="前: 数理統計学">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                数理統計学
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

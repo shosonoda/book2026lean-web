@@ -1,0 +1,2992 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="『実践Lean言語入門』のサポートページ．本書のコード，演習問題の解答，正誤情報，Mathlib の調査を掲載します．">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-web/survey/mathlib-fourier/">
+      
+      
+        <link rel="prev" href="../mathlib-analysis-differential-equations/">
+      
+      
+        <link rel="next" href="../mathlib-probilist/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Fourier 解析 - 実践Lean言語入門 サポートページ</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mathlib-fourier-fourier" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門 サポートページ" class="md-header__button md-logo" aria-label="実践Lean言語入門 サポートページ" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門 サポートページ
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fourier 解析
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門 サポートページ" class="md-nav__button md-logo" aria-label="実践Lean言語入門 サポートページ" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門 サポートページ
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    本書のコード
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    本書のコード
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コードの取得と使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    演習問題の解答
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    演習問題の解答
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    解答について
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 0 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../errata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    正誤情報
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    調査
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    調査
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    調査について
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数解析・作用素論・微分方程式（概要）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-functional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作用素論
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-differential-equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微分方程式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fourier 解析
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fourier 解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1．調査対象と結論
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2fourier-pairing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2．Fourier 積分：基本形から双線形 pairing まで
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3．円周・トーラス上の Fourier 級数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3．円周・トーラス上の Fourier 級数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1．円周と区間
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2．多次元トーラス
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4．有限群の Fourier 解析
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4．有限群の Fourier 解析">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-dft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1．有限巡回群の DFT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2．一般の有限アーベル群
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3．有限非可換群
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5schwartz-l2-fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5．Schwartz 空間と \(L^2\) の Fourier 変換
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5．Schwartz 空間と \(L^2\) の Fourier 変換">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51schwartz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1．Schwartz 空間
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52l2-plancherel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2．\(L^2\) の Plancherel 定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6．緩増加超関数：定義だけでなく変換と反転まである
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7fourier-multiplier-sobolev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7．Fourier multiplier と Sobolev 理論
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8．測度の Fourier 変換と確率論
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9．一般の群上の調和解析はどこまでか
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9．一般の群上の調和解析はどこまでか">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1．位相的双対群はあるが，一般双対定理とは別
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2．一般コンパクト群・非可換局所コンパクト群
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10gns-gelfand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10．GNS 構成と Gelfand 変換
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10．GNS 構成と Gelfand 変換">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101gns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1．GNS 構成は実装済み，巡回性には境界がある
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102gelfand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2．Gelfand 変換
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11．具体計算・関連する積分変換
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11．具体計算・関連する積分変換">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gaussianpoisson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gaussian，Poisson 和公式，数論
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mellin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mellin 変換
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12．本書での利用可能性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12．本書での利用可能性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        固定版で検査済みの短い例
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13．調査・再確認の方法
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-probilist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    確率論
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-probilist-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    確率論の基礎
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数理統計学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-generated-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生成 AI の利用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1．調査対象と結論
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2fourier-pairing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2．Fourier 積分：基本形から双線形 pairing まで
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3．円周・トーラス上の Fourier 級数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3．円周・トーラス上の Fourier 級数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1．円周と区間
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2．多次元トーラス
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4．有限群の Fourier 解析
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4．有限群の Fourier 解析">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-dft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1．有限巡回群の DFT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2．一般の有限アーベル群
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3．有限非可換群
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5schwartz-l2-fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5．Schwartz 空間と \(L^2\) の Fourier 変換
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5．Schwartz 空間と \(L^2\) の Fourier 変換">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51schwartz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1．Schwartz 空間
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52l2-plancherel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2．\(L^2\) の Plancherel 定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6．緩増加超関数：定義だけでなく変換と反転まである
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7fourier-multiplier-sobolev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7．Fourier multiplier と Sobolev 理論
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8．測度の Fourier 変換と確率論
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9．一般の群上の調和解析はどこまでか
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9．一般の群上の調和解析はどこまでか">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1．位相的双対群はあるが，一般双対定理とは別
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2．一般コンパクト群・非可換局所コンパクト群
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10gns-gelfand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10．GNS 構成と Gelfand 変換
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10．GNS 構成と Gelfand 変換">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101gns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1．GNS 構成は実装済み，巡回性には境界がある
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102gelfand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2．Gelfand 変換
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11．具体計算・関連する積分変換
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11．具体計算・関連する積分変換">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gaussianpoisson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gaussian，Poisson 和公式，数論
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mellin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mellin 変換
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12．本書での利用可能性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12．本書での利用可能性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        固定版で検査済みの短い例
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13．調査・再確認の方法
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mathlib-fourier-fourier">Mathlib における Fourier 変換・Fourier 級数とその一般化<a class="headerlink" href="#mathlib-fourier-fourier" title="Permanent link">&para;</a></h1>
+<p>調査日：2026-09-07．対象は，調査時点で本書の開発環境が固定していた <strong>Mathlib v4.30.0</strong> とする．</p>
+<h2 id="1">1．調査対象と結論<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p><code>lean-toolchain</code> は <code>leanprover/lean4:v4.30.0</code>，<code>lakefile.toml</code> の Mathlib の指定は <code>v4.30.0</code>，<code>lake-manifest.json</code> の解決済み commit は <code>c5ea00351c28e24afc9f0f84379aa41082b1188f</code> である．<code>.lake/packages/mathlib</code> の HEAD がこの commit と一致し，その作業ツリーに変更がないことを確認した．以下の <code>Mathlib/...</code> は，すべて <code>.lake/packages/mathlib/Mathlib/...</code> にある固定版のソースを指す．最新の開発版や Mathlib 外のライブラリは調査対象に含めない．</p>
+<p><strong>古典的な有限次元実ベクトル空間上の Fourier 解析は，Fourier 積分，反転，Schwartz 空間，緩増加超関数，さらに Hilbert 空間値の <span class="arithmatex">\(L^2\)</span> 変換まで実装されている．群上では，有限アーベル群と円周・有限次元トーラスの関数展開が利用できる．一般の局所コンパクトアーベル群や非可換群の Fourier 解析を一括して扱う理論は確認できない．GNS 構成は存在するが，巡回ベクトルを含む完成形には未整備の部分がある．</strong></p>
+<p>調査では，ファイル名や冒頭の説明だけでなく，宣言本体・型・仮定・instance・TODO を確認した．下表の「確認できず」は，関連ディレクトリの精読と Mathlib 全体の関連語検索で対応する実装を発見しなかったことを意味する．数学的に既存定理から導出できないという主張ではない．</p>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>この固定版で利用できる範囲</th>
+<th>境界・注意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有限巡回群 <span class="arithmatex">\(\mathbb Z/N\mathbb Z\)</span></td>
+<td>DFT，逆変換，線形同値，二重変換，Gauss 和との関係</td>
+<td><code>N ≠ 0</code>．数値 FFT の実装ではない</td>
+</tr>
+<tr>
+<td>有限アーベル群</td>
+<td>指標の直交性，指標による関数空間の基底，有限 Pontryagin 双対性</td>
+<td>基底座標の API と，巡回群の明示的 DFT は別実装</td>
+</tr>
+<tr>
+<td>円周 <span class="arithmatex">\(\mathbb R/T\mathbb Z\)</span></td>
+<td>Fourier 係数，完全正規直交系，<span class="arithmatex">\(L^2\)</span> 展開，Parseval，条件付き一様収束</td>
+<td><span class="arithmatex">\(T&gt;0\)</span>．連続関数の一様収束定理は係数の絶対総和可能性を仮定</td>
+</tr>
+<tr>
+<td>有限次元トーラス</td>
+<td>多重 Fourier 係数，Hilbert 基底，<span class="arithmatex">\(L^2\)</span> 展開，Parseval，条件付き一様収束</td>
+<td>標準実装は各周期が <span class="arithmatex">\(1\)</span> の有限直積</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\mathbb R^n\)</span> 上の Fourier 積分</td>
+<td>Banach 空間値まで扱う定義，連続性，Riemann–Lebesgue，微分，畳み込み，反転</td>
+<td>個々の定理の可積分性・連続性などの仮定を確認する必要がある</td>
+</tr>
+<tr>
+<td>一般の双線形 pairing</td>
+<td>環上の加法指標・加群・測度・双線形写像による Fourier 積分</td>
+<td>定義の一般性と，一般的な反転・Plancherel 定理の存在は別</td>
+</tr>
+<tr>
+<td>Schwartz 空間 <span class="arithmatex">\(\mathcal S\)</span></td>
+<td>Fourier 変換の連続線形自己同型，反転，微分・乗算対応，Plancherel</td>
+<td>定義域は有限次元実内積空間</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(L^2(\mathbb R^n)\)</span></td>
+<td>全域で線形等長同値，Plancherel，内積保存，<span class="arithmatex">\(\mathcal S\)</span>・<span class="arithmatex">\(\mathcal S'\)</span> との整合性</td>
+<td>値域は複素 Hilbert 空間まで．<code>LpSpace.lean</code> は一般の <span class="arithmatex">\(L^p\)</span> 変換の完成版ではない</td>
+</tr>
+<tr>
+<td>緩増加超関数 <span class="arithmatex">\(\mathcal S'\)</span></td>
+<td>双対性による Fourier 変換，連続線形自己同型，微分，Laplacian，Dirac delta</td>
+<td>位相は試験関数ごとの各点収束．強双対位相ではない</td>
+</tr>
+<tr>
+<td>Fourier multiplier・Sobolev</td>
+<td><span class="arithmatex">\(\mathcal S\)</span>・<span class="arithmatex">\(\mathcal S'\)</span> 上の乗数，Bessel potential，<span class="arithmatex">\(p=2\)</span> の正則性に関する定理</td>
+<td>一般の <span class="arithmatex">\(L^p\)</span> 乗数定理や任意の粗い記号の理論ではない</td>
+</tr>
+<tr>
+<td>有限測度・確率測度</td>
+<td>特性関数，連続双対上の特性関数，一意性，畳み込みとの対応</td>
+<td>一般 LCA 群上の Fourier–Stieltjes 理論とは区別する</td>
+</tr>
+<tr>
+<td>一般の局所コンパクトアーベル群（LCA 群）</td>
+<td>位相的双対群，Haar 測度，積分・畳み込みの基盤</td>
+<td>一般 Pontryagin 双対定理，双対 Haar 測度に関する Fourier 反転・Plancherel は確認できず</td>
+</tr>
+<tr>
+<td>有限非可換群</td>
+<td>表現・既約性・Maschke・Schur の補題・既約指標の直交性</td>
+<td>行列係数による全関数の Fourier 展開をまとめた API は確認できず</td>
+</tr>
+<tr>
+<td>一般のコンパクト群・非可換局所コンパクト群</td>
+<td>表現論，位相群，Hilbert 空間，作用素の基盤</td>
+<td>一般の Peter–Weyl 定理，ユニタリ双対上の反転・Plancherel は確認できず</td>
+</tr>
+<tr>
+<td>GNS</td>
+<td>正線形汎関数から Hilbert 空間と有界作用素への <span class="arithmatex">\(*\)</span> 表現を構成</td>
+<td>巡回単位ベクトルによる状態の再現はファイル内 TODO</td>
+</tr>
+<tr>
+<td>Gelfand 変換・Mellin 変換</td>
+<td>可換単位的 C*-環の Gelfand 表現，Mellin 変換と反転</td>
+<td>Fourier 解析の別方向への拡張・関連理論として利用可能</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2fourier-pairing">2．Fourier 積分：基本形から双線形 pairing まで<a class="headerlink" href="#2fourier-pairing" title="Permanent link">&para;</a></h2>
+<p>主な所在：<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Fourier/FourierTransform.lean"><code>Mathlib/Analysis/Fourier/FourierTransform.lean</code></a>．</p>
+<p>最も一般的な定義は <code>VectorFourier.fourierIntegral</code> である．可換環 <span class="arithmatex">\(\mathbb k\)</span>，その上の加群 <span class="arithmatex">\(V,W\)</span>，加法指標 <span class="arithmatex">\(e:\mathbb k\to\mathrm{Circle}\)</span>，<span class="arithmatex">\(V\)</span> 上の測度 <span class="arithmatex">\(\mu\)</span>，双線形写像 <span class="arithmatex">\(L:V\times W\to\mathbb k\)</span> に対して，</p>
+<div class="arithmatex">\[
+\mathcal F_{e,\mu,L}f(w)=\int_V e(-L(v,w))\,f(v)\,d\mu(v)
+\]</div>
+<p>を Bochner 積分で定義する．値域は複素ノルム空間で，多くの定理ではその完備性を使う．定義そのものは有限次元性や Haar 測度を要求しない．<code>Fourier.fourierIntegral</code> は <span class="arithmatex">\(V=W=\mathbb k\)</span>，<span class="arithmatex">\(L(v,w)=vw\)</span> とした特殊化である．</p>
+<p>この設計により，<span class="arithmatex">\(V\)</span> とその連続双対の評価 pairing，内積，通常の実数上の積を同じ積分形式で表せる．ただし，任意の位相群 <span class="arithmatex">\(G\)</span> とその Pontryagin 双対 <span class="arithmatex">\(\widehat G\)</span> を直接引数にする群一般の変換とは異なる．</p>
+<p>通常の <code>𝓕 f</code> は，有限次元実内積空間 <span class="arithmatex">\(V\)</span> とその標準の <code>volume</code> に対して，</p>
+<div class="arithmatex">\[
+\widehat f(\xi)=\int_V e^{-2\pi i\langle x,\xi\rangle}f(x)\,dx
+\]</div>
+<p>を意味する．<code>Real.fourier_eq</code>，<code>Real.fourier_eq'</code> が積分表示を与え，<code>Real.fourierInv_eq</code> は符号が正の逆変換を与える．ここでは <span class="arithmatex">\(2\pi\)</span> を指数に含める規約であり，逆変換の前に <span class="arithmatex">\((2\pi)^{-n}\)</span> を掛けない．</p>
+<p>主な結果は次の通りである．</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>宣言例</th>
+<th>所在・仮定の要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(L^1\)</span> ノルムによる評価</td>
+<td><code>VectorFourier.norm_fourierIntegral_le_integral_norm</code></td>
+<td><code>FourierTransform.lean</code></td>
+</tr>
+<tr>
+<td>Fourier 積分の連続性</td>
+<td><code>VectorFourier.fourierIntegral_continuous</code></td>
+<td>同上．可積分性，指標・pairing の連続性など</td>
+</tr>
+<tr>
+<td>無限遠での消滅</td>
+<td><code>Real.zero_at_infty_fourier</code>，<code>Real.zero_at_infty_vector_fourierIntegral</code></td>
+<td><code>Mathlib/Analysis/Fourier/RiemannLebesgueLemma.lean</code>．後者は有限次元実ベクトル空間とその連続双対・加法 Haar 測度</td>
+</tr>
+<tr>
+<td>微分と Fourier 変換</td>
+<td><code>Real.deriv_fourier</code>，<code>Real.fourier_deriv</code>，<code>Real.fourier_fderiv</code></td>
+<td><code>Mathlib/Analysis/Fourier/FourierTransformDeriv.lean</code>．微分可能性，関数・微分・モーメントの可積分性を，定理に応じて仮定</td>
+</tr>
+<tr>
+<td>畳み込みを積に移す</td>
+<td><code>Real.fourier_mul_convolution_eq</code>，<code>Real.fourier_bilin_convolution_eq</code></td>
+<td><code>Mathlib/Analysis/Fourier/Convolution.lean</code>．この API は両関数の可積分性に加えて連続性も仮定</td>
+</tr>
+<tr>
+<td>Fourier 反転</td>
+<td><code>MeasureTheory.Integrable.fourierInv_fourier_eq</code>，<code>Continuous.fourierInv_fourier_eq</code></td>
+<td><code>Mathlib/Analysis/Fourier/Inversion.lean</code>．<span class="arithmatex">\(f,\widehat f\in L^1\)</span> の下で，連続点での等式／連続関数としての等式</td>
+</tr>
+</tbody>
+</table>
+<p><strong>積分が定義できることと可積分性は別である．</strong> Mathlib の Bochner 積分は非可積分の場合にも値を持ち，その値は <span class="arithmatex">\(0\)</span> とされる（<code>Mathlib/MeasureTheory/Integral/Bochner/Basic.lean</code> の <code>MeasureTheory.integral_undef</code>）．例えば Riemann–Lebesgue の一部の定理文に <code>Integrable f</code> がないのは，非可積分の場合をこの規約で処理するためである．これを，任意の関数について古典的な Fourier 積分が収束するという意味に読んではいけない．</p>
+<h2 id="3-fourier">3．円周・トーラス上の Fourier 級数<a class="headerlink" href="#3-fourier" title="Permanent link">&para;</a></h2>
+<h3 id="31">3.1．円周と区間<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<p>所在：<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Fourier/AddCircle.lean"><code>Mathlib/Analysis/Fourier/AddCircle.lean</code></a>．</p>
+<p>このファイルの <code>fourier</code>，<code>fourierCoeff</code>，<code>fourierBasis</code> などはルート namespace の宣言であり，<code>AddCircle.fourierCoeff</code> などの名前ではない．円周を <code>AddCircle T</code>，すなわち <span class="arithmatex">\(\mathbb R/T\mathbb Z\)</span> として扱う．主要な解析の結果は <code>[Fact (0 &lt; T)]</code> を要求する．</p>
+<ul>
+<li><code>AddCircle.haarAddCircle</code>：全質量 <span class="arithmatex">\(1\)</span> に正規化した Haar 測度．通常の <code>volume</code> は全質量 <span class="arithmatex">\(T\)</span> なので区別する．関係は <code>AddCircle.volume_eq_smul_haarAddCircle</code>．</li>
+<li><code>fourier n</code>：<span class="arithmatex">\(e_n(x)=\exp(2\pi i n x/T)\)</span> を連続関数として束ねたもの．</li>
+<li><code>fourierCoeff f n</code>：<span class="arithmatex">\(\int \overline{e_n(x)}f(x)\,d\mu(x)\)</span>．係数の定義は複素 Banach 空間値にも対応する．</li>
+<li><code>fourierCoeffOn</code>：実数上の関数を区間 <span class="arithmatex">\((a,b]\)</span> に制限した係数．区間積分表示や微分による係数計算もある．</li>
+<li><code>fourierBasis</code>：複素数値 <span class="arithmatex">\(L^2\)</span> 空間の <code>HilbertBasis ℤ ℂ ...</code>．</li>
+<li><code>hasSum_fourier_series_L2</code>：任意の <span class="arithmatex">\(L^2\)</span> 関数の Fourier 級数が <span class="arithmatex">\(L^2\)</span> ノルムで元の関数に収束する．</li>
+<li><code>hasSum_sq_fourierCoeff</code>，<code>tsum_sq_fourierCoeff</code>：Parseval の等式．区間版 <code>tsum_sq_fourierCoeffOn</code> もある．</li>
+<li><code>span_fourier_closure_eq_top</code> と <code>span_fourierLp_closure_eq_top</code>：三角多項式の連続関数空間での一様稠密性，および <span class="arithmatex">\(1\le p&lt;\infty\)</span> の <span class="arithmatex">\(L^p\)</span> 稠密性．</li>
+</ul>
+<p><code>hasSum_fourier_series_of_summable</code> は，<strong>連続な複素数値関数で，Fourier 係数が総和可能な場合</strong>の一様収束定理である．対応する各点収束は <code>has_pointwise_sum_fourier_series_of_summable</code>．複素数値の <code>Summable</code> はここでは絶対総和可能性を表す．</p>
+<p><code>HasSum</code> は有限部分集合に沿った総和を表す．<span class="arithmatex">\(L^2\)</span> 展開定理があることを，任意の連続関数の Fourier 部分和が一様収束することや，任意の <span class="arithmatex">\(L^2\)</span> 関数について各点収束を証明したことと混同しない．Fejér 平均，Dirichlet–Jordan 型の不連続点での収束，Carleson 型の概収束を扱う対応 API は今回の調査では確認できなかった．</p>
+<h3 id="32">3.2．多次元トーラス<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<p>所在：<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Fourier/AddCircleMulti.lean"><code>Mathlib/Analysis/Fourier/AddCircleMulti.lean</code></a>．</p>
+<p><code>UnitAddTorus d</code> は <code>d → UnitAddCircle</code> であり，<code>[Fintype d]</code> の下で <span class="arithmatex">\((\mathbb R/\mathbb Z)^d\)</span> を扱う．周波数の型は <code>d → ℤ</code> である．</p>
+<p><code>UnitAddTorus.mFourier</code>，<code>UnitAddTorus.mFourierCoeff</code>，<code>UnitAddTorus.mFourierBasis</code> に加え，<code>UnitAddTorus.hasSum_mFourier_series_L2</code>，<code>UnitAddTorus.hasSum_sq_mFourierCoeff</code>，<code>UnitAddTorus.hasSum_prod_mFourierCoeff</code> がある．三角多項式の一様・<span class="arithmatex">\(L^p\)</span> 稠密性，係数が総和可能な連続関数の一様収束も実装されている．</p>
+<p>したがって「Fourier 級数は一変数しかない」という理解は誤りである．一方，一般のコンパクトアーベル群を引数にする共通の展開定理として実装されているわけではない．</p>
+<h2 id="4-fourier">4．有限群の Fourier 解析<a class="headerlink" href="#4-fourier" title="Permanent link">&para;</a></h2>
+<h3 id="41-dft">4.1．有限巡回群の DFT<a class="headerlink" href="#41-dft" title="Permanent link">&para;</a></h3>
+<p>所在：<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Fourier/ZMod.lean"><code>Mathlib/Analysis/Fourier/ZMod.lean</code></a>．</p>
+<p><code>ZMod.dft</code> は，<code>[NeZero N]</code> の下で <code>(ZMod N → E) ≃ₗ[ℂ] (ZMod N → E)</code> という線形同値として実装される．ここで値域 <code>E</code> は複素加群でよく，ノルムや位相は不要である．</p>
+<div class="arithmatex">\[
+\widehat f(k)=\sum_{j\in\mathbb Z/N\mathbb Z}e^{-2\pi i jk/N}f(j),
+\qquad
+f(j)=\frac1N\sum_k e^{2\pi i jk/N}\widehat f(k).
+\]</div>
+<p><code>ZMod.dft_apply</code>，<code>ZMod.invDFT_apply</code> がこの公式を与え，<code>ZMod.dft_dft</code> は <span class="arithmatex">\(\mathcal F^2f(j)=Nf(-j)\)</span> を与える．逆変換は線形同値の <code>.symm</code> としても使える．<code>DirichletCharacter.IsPrimitive.fourierTransform_eq_inv_mul_gaussSum</code> など，数論への接続もある．</p>
+<p><code>𝓕</code> の表記はこのファイルでは <code>ZMod</code> scope の専用記法である．実空間・Schwartz 空間などの <code>FourierTransform</code> 型クラスによる記法と区別し，混在するコードでは <code>ZMod.dft</code> を明示するとよい．また，定義は <code>noncomputable</code> な厳密複素数上の数学的変換であり，高速 Fourier 変換の計算量・浮動小数点誤差を検証する実装ではない．</p>
+<h3 id="42">4.2．一般の有限アーベル群<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
+<p>所在：</p>
+<ul>
+<li><code>Mathlib/Analysis/Fourier/FiniteAbelian/Orthogonality.lean</code></li>
+<li><a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean"><code>Mathlib/Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean</code></a></li>
+</ul>
+<p><code>AddChar G ℂ</code> を使い，<code>AddChar.wInner_cWeight_eq_boole</code> などで正規化した有限和についての指標の直交性を証明する．さらに，</p>
+<ul>
+<li><code>AddChar.complexBasis G : Basis (AddChar G ℂ) ℂ (G → ℂ)</code></li>
+<li><code>AddChar.doubleDualEquiv : G ≃+ AddChar (AddChar G ℂ) ℂ</code></li>
+</ul>
+<p>がある．前者は<strong>全ての複素数値関数が指標の線形結合として一意に展開できること</strong>を，後者は有限群の Pontryagin 双対性を表す．したがって，有限アーベル群については直交性だけでなく完全性まで揃っている．</p>
+<p>基底の <code>.repr</code> により係数を取り，基底の一般 API で復元できる．ただし，これと「正規化した指標内積としての Fourier 係数」の公式を直接結び付けるには，直交性と基底 API を組み合わせる作業が必要になる．<code>ZMod.dft</code> と全く同じ形の明示的な変換・逆変換 API が一般有限アーベル群について一式用意されている，という意味ではない．</p>
+<h3 id="43">4.3．有限非可換群<a class="headerlink" href="#43" title="Permanent link">&para;</a></h3>
+<p><code>Mathlib/RepresentationTheory/Basic.lean</code>，<code>Irreducible.lean</code>，<code>Maschke.lean</code>，<code>Character.lean</code>，<code>FinGroupCharZero.lean</code> に，表現・既約性・半単純性・Schur の補題・指標の理論がある．特に <code>Representation.char_orthonormal</code> と <code>FDRep.char_orthonormal</code> は有限群の既約指標の直交性を与える．体の代数閉性，有限次元性，群の位数が体で可逆であることなどの仮定がある．複素数体は主要な適用例である．</p>
+<p>非可換群では，<strong>指標は共役類上で一定の関数</strong>であり，一般の関数を展開するには表現の行列係数が必要になる．上記の既約指標の直交性を，全関数空間の Fourier 反転定理と同一視してはいけない．行列値 Fourier 変換，行列係数の完全系，その変換に対する反転・Parseval をまとめた実装は確認できなかった．代数的表現論の基盤から追加構築する余地がある段階と評価する．</p>
+<h2 id="5schwartz-l2-fourier">5．Schwartz 空間と <span class="arithmatex">\(L^2\)</span> の Fourier 変換<a class="headerlink" href="#5schwartz-l2-fourier" title="Permanent link">&para;</a></h2>
+<h3 id="51schwartz">5.1．Schwartz 空間<a class="headerlink" href="#51schwartz" title="Permanent link">&para;</a></h3>
+<p>所在：<code>Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean</code>，<code>Deriv.lean</code>，<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Distribution/SchwartzSpace/Fourier.lean"><code>Fourier.lean</code></a>．</p>
+<p><code>SchwartzMap V E</code>，記法 <code>𝓢(V, E)</code> は，滑らかで，関数と全ての微分が任意の多項式の逆数より速く減衰する関数の空間である．有限次元実内積空間 <code>V</code> 上で Fourier 変換が Schwartz 空間を保つことを証明し，連続線形写像として束ねている．値域 <code>E</code> を完備な複素ノルム空間とすれば，反転も成立する．</p>
+<ul>
+<li>利用者向けの連続線形写像：<code>FourierTransform.fourierCLM ℂ 𝓢(V, E)</code>．</li>
+<li>連続線形同値：<code>FourierTransform.fourierCLE ℂ 𝓢(V, E)</code>．反転の instance を通じて得られる．</li>
+<li>通常の関数としての変換との一致：<code>SchwartzMap.fourier_coe</code>．</li>
+<li>微分と座標乗算の交換：<code>SchwartzMap.lineDerivOp_fourier_eq</code>，<code>SchwartzMap.fourier_lineDerivOp_eq</code>．</li>
+<li>複素 Hilbert 空間値での Plancherel：<code>SchwartzMap.integral_inner_fourier_fourier</code>，<code>SchwartzMap.integral_norm_sq_fourier</code>．</li>
+<li>Schwartz 関数の畳み込み：<code>Mathlib/Analysis/Fourier/Convolution.lean</code> の <code>SchwartzMap.convolution</code>，<code>SchwartzMap.fourier_convolution</code>，<code>SchwartzMap.convolution_apply</code>．</li>
+</ul>
+<p><code>SchwartzMap.fourierTransformCLM</code> は構成用の定義として存在するが，ソースは利用者には <code>FourierTransform.fourierCLM</code> を使うよう案内している．</p>
+<h3 id="52l2-plancherel">5.2．<span class="arithmatex">\(L^2\)</span> の Plancherel 定理<a class="headerlink" href="#52l2-plancherel" title="Permanent link">&para;</a></h3>
+<p>所在：<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Fourier/LpSpace.lean"><code>Mathlib/Analysis/Fourier/LpSpace.lean</code></a>．</p>
+<p><code>MeasureTheory.Lp.fourierTransformₗᵢ</code> は，有限次元実内積空間 <code>E</code> と複素 Hilbert 空間 <code>F</code> に対して，</p>
+<div class="arithmatex">\[
+L^2(E;F)\;\simeq_{\mathbb C,\,\mathrm{isom}}\;L^2(E;F)
+\]</div>
+<p>を与える線形等長同値である．Schwartz 空間の稠密性を用いて，そこでの等長な Fourier 変換を延長して構成している．</p>
+<p><code>MeasureTheory.Lp.norm_fourier_eq</code> がノルム保存，<code>MeasureTheory.Lp.inner_fourier_eq</code> が内積保存を表す．逆変換もあり，全ての <span class="arithmatex">\(L^2\)</span> 元について反転できる．<code>SchwartzMap.toLp_fourier_eq</code> は Schwartz 空間の変換との一致，<code>MeasureTheory.Lp.fourier_toTemperedDistribution_eq</code> は緩増加超関数としての変換との一致を与える．</p>
+<p>ここでの入力は a.e. 同値類としての <code>Lp</code> である．一般の <span class="arithmatex">\(L^2\)</span> 関数に点ごとの絶対収束積分を割り当てているわけではない．また，ファイル名は <code>LpSpace</code> だが，変換を線形等長同値として構成しているのは <span class="arithmatex">\(p=2\)</span> である．<span class="arithmatex">\(1&lt;p&lt;2\)</span> に対する一般の Hausdorff–Young 定理や，それを用いた <span class="arithmatex">\(L^p\to L^{p'}\)</span> の体系的な API は確認できなかった．</p>
+<h2 id="6">6．緩増加超関数：定義だけでなく変換と反転まである<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p>所在：<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Distribution/TemperedDistribution.lean"><code>Mathlib/Analysis/Distribution/TemperedDistribution.lean</code></a>．</p>
+<p><code>TemperedDistribution E F</code>，記法 <code>𝓢'(E, F)</code> は，複素数値 Schwartz 関数から <code>F</code> への連続複素線形写像である．<code>F=ℂ</code> が通常の複素緩増加超関数に当たる．実装上は <code>𝓢(E, ℂ) →Lₚₜ[ℂ] F</code> であり，<strong>双対空間に入れている位相は，各試験関数での値の収束を表す位相</strong>である．ソースは強双対位相を採用していないことと，そのための理論整備上の事情を明記している．</p>
+<p>有限次元実内積空間上では，</p>
+<div class="arithmatex">\[
+(\mathcal F T)(\varphi)=T(\mathcal F\varphi)
+\]</div>
+<p>によって変換を定義する（<code>TemperedDistribution.fourier_apply</code>）．この pairing は複素線形であり，ここに複素共役を挿入しない．連続性・線形性・逆変換の instance があり，<code>FourierTransform.fourierCLE ℂ 𝓢'(E, F)</code> により連続線形自己同型として使える．</p>
+<p>利用できる具体的な対象・演算は次の通りである．</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>宣言例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>緩増加測度からの写像</td>
+<td><code>MeasureTheory.Measure.toTemperedDistribution</code></td>
+</tr>
+<tr>
+<td>緩増加関数からの写像</td>
+<td><code>Function.HasTemperateGrowth.toTemperedDistribution</code></td>
+</tr>
+<tr>
+<td>Schwartz 関数からの写像</td>
+<td><code>SchwartzMap.toTemperedDistributionCLM</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1\le p\le\infty\)</span> の <span class="arithmatex">\(L^p\)</span> 関数からの写像</td>
+<td><code>MeasureTheory.Lp.toTemperedDistribution</code></td>
+</tr>
+<tr>
+<td>滑らかな緩増加関数による乗算</td>
+<td><code>TemperedDistribution.smulLeftCLM</code></td>
+</tr>
+<tr>
+<td>超関数微分</td>
+<td><code>TemperedDistribution.derivCLM</code>，<code>TemperedDistribution.lineDerivOp_apply_apply</code></td>
+</tr>
+<tr>
+<td>Laplacian</td>
+<td><code>TemperedDistribution.laplacian_apply_apply</code></td>
+</tr>
+<tr>
+<td>Fourier 変換と微分の交換</td>
+<td><code>TemperedDistribution.fourier_lineDerivOp_eq</code></td>
+</tr>
+<tr>
+<td>点質量</td>
+<td><code>TemperedDistribution.delta</code>，<code>TemperedDistribution.delta_apply</code></td>
+</tr>
+<tr>
+<td>原点の delta の Fourier 変換</td>
+<td><code>TemperedDistribution.fourier_delta_zero</code></td>
+</tr>
+</tbody>
+</table>
+<p>測度・<span class="arithmatex">\(L^p\)</span> からの写像では <code>Measure.HasTemperateGrowth</code> などの仮定を使う．関数に対する <code>Function.HasTemperateGrowth</code> は，単に関数値が多項式程度に増大するだけでなく，<strong>滑らかさと全階微分の多項式増大</strong>を要求する．定義の所在は <code>Mathlib/Analysis/Distribution/TemperateGrowth.lean</code>．</p>
+<p><code>TemperedDistribution.fourier_delta_zero</code> の右辺は <code>volume.toTemperedDistribution</code> である．これは試験関数を積分する汎関数なので，通常の表現では <span class="arithmatex">\(\mathcal F\delta_0=1\)</span> に当たる．定数関数は <span class="arithmatex">\(\mathbb R^n\)</span> 上の <span class="arithmatex">\(L^1\)</span> には入らないが，この超関数としての等式は検証済みである．</p>
+<p>なお，一般の超関数 <code>𝓓'(Ω, F)</code> も <code>Mathlib/Analysis/Distribution/TestFunction.lean</code> と <code>Distribution.lean</code> に存在する．こちらは実数値コンパクト台試験関数上の連続実線形写像を使う別の実装である．<code>Distribution.lean</code> は数学的結果がまだ少ないと明記しており，この存在を「全ての超関数に Fourier 変換がある」と読むことはできない．Fourier 変換の閉じた理論が実装されているのは，上記の <span class="arithmatex">\(\mathcal S'\)</span> である．</p>
+<h2 id="7fourier-multiplier-sobolev">7．Fourier multiplier と Sobolev 理論<a class="headerlink" href="#7fourier-multiplier-sobolev" title="Permanent link">&para;</a></h2>
+<p>所在：<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Distribution/FourierMultiplier.lean"><code>Mathlib/Analysis/Distribution/FourierMultiplier.lean</code></a>，<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/Distribution/Sobolev.lean"><code>Mathlib/Analysis/Distribution/Sobolev.lean</code></a>．</p>
+<p><code>SchwartzMap.fourierMultiplierCLM</code> と <code>TemperedDistribution.fourierMultiplierCLM</code> は，記号 <span class="arithmatex">\(m\)</span> による</p>
+<div class="arithmatex">\[
+T_m f=\mathcal F^{-1}(m\,\mathcal Ff)
+\]</div>
+<p>を連続線形写像として構成する．方向微分と Laplacian がこの形で書けることも，それぞれの namespace の <code>lineDeriv_eq_fourierMultiplierCLM</code> と <code>laplacian_eq_fourierMultiplierCLM</code> で証明済みである．本調査の規約では記号はそれぞれ <span class="arithmatex">\(2\pi i\langle m,\xi\rangle\)</span> と <span class="arithmatex">\(-4\pi^2\|\xi\|^2\)</span> となる．</p>
+<p>乗数を実際の点ごとの乗算として使う際には <code>HasTemperateGrowth</code> が重要である．<code>Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean</code> の <code>SchwartzMap.smulLeftCLM_apply</code> はこの仮定を要求する．<code>fourierMultiplierCLM</code> の型に任意の関数を渡せるからといって，任意の可測記号について期待通りの作用・連続性が証明済みということではない．</p>
+<p>Sobolev 側では <code>TemperedDistribution.besselPotential E F s</code> が記号 <span class="arithmatex">\((1+\|\xi\|^2)^{s/2}\)</span> の乗数を表し，<code>TemperedDistribution.MemSobolev s p f</code> はその結果が <span class="arithmatex">\(L^p\)</span> 関数として表せるという命題である．</p>
+<ul>
+<li><code>SchwartzMap.memSobolev</code>：Schwartz 関数はこの意味の全ての次数・対象指数の Sobolev 条件を満たす．</li>
+<li><code>TemperedDistribution.memSobolev_iff_exists_smulLeftCLM_fourier</code>：<span class="arithmatex">\(p=2\)</span> の Fourier 側の重み付き <span class="arithmatex">\(L^2\)</span> 条件による特徴付け．</li>
+<li><code>TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_bounded</code>：滑らかな緩増加かつ有界な記号についての <span class="arithmatex">\(p=2\)</span> の結果．</li>
+<li><code>TemperedDistribution.MemSobolev.lineDerivOp</code>，<code>.laplacian</code>：それぞれ Sobolev 次数を <span class="arithmatex">\(1\)</span>，<span class="arithmatex">\(2\)</span> 下げる．</li>
+<li><code>TemperedDistribution.MemSobolev.fourier_memL1</code>：<span class="arithmatex">\(s&gt;\dim(E)/2\)</span> のとき，Fourier 変換が <span class="arithmatex">\(L^1\)</span> 関数として表せる．</li>
+</ul>
+<p>これは Fourier 解析を PDE の正則性に使うための具体的な基盤である．ただし，同ファイルの中心は所属を表す <code>Prop</code> とその性質であり，あらゆる Sobolev 空間のノルム・完備性や，一般の Mikhlin–Hörmander 型 <span class="arithmatex">\(L^p\)</span> 乗数定理まで揃っていると評価するのは過大である．また，ここでの Bessel potential の記号は <span class="arithmatex">\(1+\|\xi\|^2\)</span> を使うので，<span class="arithmatex">\(1-\Delta\)</span> に対応させる際には <span class="arithmatex">\(2\pi\)</span> の規約を調整する．</p>
+<h2 id="8-fourier">8．測度の Fourier 変換と確率論<a class="headerlink" href="#8-fourier" title="Permanent link">&para;</a></h2>
+<p>所在：</p>
+<ul>
+<li><code>Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean</code></li>
+<li><code>Mathlib/MeasureTheory/Measure/CharacteristicFunction/TaylorExpansion.lean</code></li>
+<li><code>Mathlib/Analysis/Fourier/BoundedContinuousFunctionChar.lean</code></li>
+</ul>
+<p><code>MeasureTheory.charFun μ t</code> は，実内積空間上で</p>
+<div class="arithmatex">\[
+\varphi_\mu(t)=\int e^{i\langle x,t\rangle}\,d\mu(x)
+\]</div>
+<p>を定義する．確率論の規約であり，通常の <code>𝓕</code> と指数の符号・<span class="arithmatex">\(2\pi\)</span> が異なる．<code>MeasureTheory.charFun_eq_fourierIntegral</code>，<code>MeasureTheory.charFun_eq_fourierIntegral'</code> に一般化された Fourier 積分との関係がある．</p>
+<p>有限測度について，<code>MeasureTheory.continuous_charFun</code>，<code>MeasureTheory.charFun_conv</code>，<code>MeasureTheory.Measure.ext_of_charFun</code> などがある．最後の定理は，可分完備実内積空間の Borel 測度という設定で，特性関数の一致から有限測度の一致を導く．</p>
+<p>さらに <code>MeasureTheory.charFunDual</code> は，実ノルム空間の連続双対 <code>StrongDual ℝ E</code> を周波数の空間として使う．<code>MeasureTheory.Measure.ext_of_charFunDual</code> は，可分実 Banach 空間の有限 Borel 測度の一意性を与える．この部分は<strong>有限次元に限定されない</strong>ので，Euclid 空間の Fourier 積分よりも別方向に一般性が高い．</p>
+<p>Gaussian の特性関数や独立性との関係も <code>Mathlib/Probability/Distributions/Gaussian/CharFun.lean</code>，<code>Mathlib/Probability/Independence/CharacteristicFunction.lean</code> にある．一方，任意の LCA 群上の正定値関数を測度の Fourier 変換として表す Bochner 定理や，そこから群の GNS 表現を構成する一連の API は確認できなかった．ここで扱っている <code>Measure</code> は非負測度であり，一般の複素測度の Fourier–Stieltjes 理論が一式あるという意味でもない．</p>
+<h2 id="9">9．一般の群上の調和解析はどこまでか<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
+<h3 id="91">9.1．位相的双対群はあるが，一般双対定理とは別<a class="headerlink" href="#91" title="Permanent link">&para;</a></h3>
+<p>所在：<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Topology/Algebra/PontryaginDual.lean"><code>Mathlib/Topology/Algebra/PontryaginDual.lean</code></a>．</p>
+<p><code>PontryaginDual A</code> は連続群準同型 <code>A →ₜ* Circle</code> の空間で，コンパクト開位相を持つ．群構造，局所コンパクト群の双対の局所コンパクト性，離散群の双対のコンパクト性，準同型の引き戻し <code>PontryaginDual.map</code> などがある．実装は乗法記法なので，加法群を扱う場合は記法上の変換も必要になる．</p>
+<p>ただし，このファイルの冒頭に一般 Pontryagin 双対性の数学的説明があることと，その定理が Lean の宣言として証明されていることは別である．<strong>一般の LCA 群が二重双対と位相群として同型になる定理は確認できなかった．</strong> 有限アーベル群版は第 4 節の別ファイルに実在する．</p>
+<p>Haar 測度は <code>Mathlib/MeasureTheory/Measure/Haar/Basic.lean</code> と <code>Unique.lean</code>，群上の畳み込みは <code>Mathlib/MeasureTheory/Group/Convolution.lean</code> と <code>IntegralConvolution.lean</code> にある．これらは重要な構成要素だが，<span class="arithmatex">\(L^1(G)\to C_0(\widehat G)\)</span>，双対 Haar 測度の正規化，<span class="arithmatex">\(L^2(G)\simeq L^2(\widehat G)\)</span>，一般 LCA 群の反転を統合した理論は確認できない．</p>
+<h3 id="92">9.2．一般コンパクト群・非可換局所コンパクト群<a class="headerlink" href="#92" title="Permanent link">&para;</a></h3>
+<p><code>Mathlib/RepresentationTheory/Continuous/Basic.lean</code> の <code>ContRepresentation R G V</code> は <code>G →* (V →L[R] V)</code> と定義される．<strong>各群要素の作用が連続線形であることを要求するが，群変数に関する連続性は要求しない．</strong> これはソースに明記された設計であり，通常の強連続ユニタリ表現がこの型だけで表されていると思ってはいけない．ユニタリ性の条件もこの定義にはない．</p>
+<p>表現論，内積空間，ユニタリ作用素などの基盤は存在するが，今回確認できなかったものは次の通りである．</p>
+<ul>
+<li>一般コンパクト群の既約ユニタリ表現の行列係数による完全性，すなわち Peter–Weyl 定理．</li>
+<li>非可換群の作用素値 Fourier 変換とその反転．</li>
+<li>ユニタリ双対上の Plancherel 測度と直積分分解を用いる Fourier 解析．</li>
+<li>群 C*-環・正定値関数・GNS を接続し，群の調和解析を一貫して扱う仕組み．</li>
+</ul>
+<p>有限群・円周・トーラスという個別の整ったケースを，一般群の理論へ広げるには追加開発が必要と判断する．</p>
+<h2 id="10gns-gelfand">10．GNS 構成と Gelfand 変換<a class="headerlink" href="#10gns-gelfand" title="Permanent link">&para;</a></h2>
+<h3 id="101gns">10.1．GNS 構成は実装済み，巡回性には境界がある<a class="headerlink" href="#101gns" title="Permanent link">&para;</a></h3>
+<p>所在：<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/CStarAlgebra/GelfandNaimarkSegal.lean"><code>Mathlib/Analysis/CStarAlgebra/GelfandNaimarkSegal.lean</code></a>．関連：<code>Mathlib/Analysis/CStarAlgebra/PositiveLinearMap.lean</code>．</p>
+<p>正線形汎関数 <code>ω : A →ₚ[ℂ] ℂ</code> を出発点とし，次を構成する．</p>
+<ol>
+<li><code>PositiveLinearMap.PreGNS</code>：<code>A</code> の型別名に <span class="arithmatex">\(\langle a,b\rangle=\omega(a^*b)\)</span> を入れた半ノルム空間．正定値とは限らず，この段階では零半ノルムの元を分離していない．</li>
+<li><code>PositiveLinearMap.GNS</code>：その <code>UniformSpace.Completion</code>．分離完備化によって Hilbert 空間を得る．</li>
+<li><code>PositiveLinearMap.leftMulMapPreGNS</code>：左乗算の有界性を示し，連続線形写像として構成．</li>
+<li><code>PositiveLinearMap.gnsNonUnitalStarAlgHom</code>：非単位的 C*-環から Hilbert 空間上の有界作用素への非単位的 <span class="arithmatex">\(*\)</span> 準同型．</li>
+<li><code>PositiveLinearMap.gnsStarAlgHom</code>：単位的 C*-環に対する単位的 <span class="arithmatex">\(*\)</span> 代数準同型．</li>
+</ol>
+<p>中心となる型は <code>A →⋆ₐ[ℂ] (ω.GNS →L[ℂ] ω.GNS)</code> である．C*-環のほか，実装上は <code>PartialOrder A</code> と <code>StarOrderedRing A</code> を仮定する．複素数の順序を使う正線形写像の記法には <code>open scoped ComplexOrder</code> も必要である．出発点は正線形汎関数であり，ノルム <span class="arithmatex">\(1\)</span> の状態に限定していない．</p>
+<p><strong>未整備の部分は，巡回単位ベクトルを明示的に構成し，その行列係数として状態を再現する結果である．</strong> これは同ファイルの TODO に記載されている．正線形汎関数一般を扱う構成と，正規化された状態についての巡回単位ベクトルの主張は，仮定も区別する必要がある．巡回表現の一意性や，純粋状態と既約性の対応まで完成しているとは確認できなかった．</p>
+<p>GNS は正線形汎関数から表現を作る構成であり，それ自体が関数の Fourier 展開を返す変換ではない．この実装の存在から，一般群の正定値関数の表現定理や非可換 Fourier 反転まで実装済みとは結論できない．</p>
+<h3 id="102gelfand">10.2．Gelfand 変換<a class="headerlink" href="#102gelfand" title="Permanent link">&para;</a></h3>
+<p>所在：<code>Mathlib/Topology/Algebra/Module/Spaces/CharacterSpace.lean</code>，<a href="https://github.com/leanprover-community/mathlib4/blob/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib/Analysis/CStarAlgebra/GelfandDuality.lean"><code>Mathlib/Analysis/CStarAlgebra/GelfandDuality.lean</code></a>．</p>
+<p><code>WeakDual.gelfandTransform</code> は代数の指標空間上の関数への写像を与える．可換複素 Banach 代数では <code>spectrum.gelfandTransform_eq</code> によりスペクトルを保存し，可換単位的 C*-環では <code>gelfandTransform_isometry</code>，<code>gelfandTransform_bijective</code>，<code>gelfandStarTransform</code> により連続関数環との等長な <span class="arithmatex">\(*\)</span> 代数同型が得られる．</p>
+<p>「指標で代数の元を関数として表す」という一般化の観点では有力な実装である．ただし，この指標空間を具体的な群の Pontryagin 双対と同定し，群上の Fourier 変換に接続する部分まで自動的に得られるわけではない．</p>
+<h2 id="11">11．具体計算・関連する積分変換<a class="headerlink" href="#11" title="Permanent link">&para;</a></h2>
+<h3 id="gaussianpoisson">Gaussian，Poisson 和公式，数論<a class="headerlink" href="#gaussianpoisson" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>Mathlib/Analysis/SpecialFunctions/Gaussian/FourierTransform.lean</code>：<code>fourier_gaussian_pi</code>，<code>fourier_gaussian_innerProductSpace</code> など．実部が正の複素パラメータを持つ Gaussian の変換を，一変数および有限次元実内積空間で計算する．</li>
+<li><code>Mathlib/Analysis/Fourier/PoissonSummation.lean</code>：<code>Real.tsum_eq_tsum_fourier</code> と減衰仮定付きの各変種．<code>SchwartzMap.tsum_eq_tsum_fourier</code> は実数上の Schwartz 関数について，整数平行移動の和と Fourier 変換の整数点での値の和を結ぶ．ここで確認した完成した公式は一次元の整数格子についてのもの．</li>
+<li><code>Mathlib/Analysis/SpecialFunctions/Gaussian/PoissonSummation.lean</code>：Gaussian に対する Poisson 和公式．</li>
+<li><code>Mathlib/Analysis/Polynomial/Fourier.lean</code>：多項式を円周に制限し，<code>Polynomial.fourierCoeff_toAddCircle</code> などで Fourier 係数と多項式の係数を結ぶ．</li>
+<li><code>Mathlib/NumberTheory/ZetaValues.lean</code>：Fourier 級数と Parseval を使うゼータ値計算の応用例．</li>
+</ul>
+<h3 id="mellin">Mellin 変換<a class="headerlink" href="#mellin" title="Permanent link">&para;</a></h3>
+<p><code>Mathlib/Analysis/MellinTransform.lean</code> と <code>Mathlib/Analysis/MellinInversion.lean</code> に <code>mellin</code>，収束条件，正則性，反転がある．<code>mellin_eq_fourier</code> は対数変数への変換と重み付けで Mellin 変換を Fourier 変換に書き換え，<code>mellinInv_mellin_eq</code> は Fourier 反転から Mellin 反転を導く．後者は正の評価点，Mellin 積分の収束，変換の垂直線上の可積分性，元の関数の連続性を仮定する．</p>
+<p>したがって，乗法群上の解析につながる具体的な積分変換の例も扱える．ただし，この実装も一般 LCA 群の Fourier 解析を特殊化した共通 API ではなく，実数上の積分として作られている．</p>
+<h2 id="12">12．本書での利用可能性<a class="headerlink" href="#12" title="Permanent link">&para;</a></h2>
+<p>学部数学の具体例から証明を組み立てるという本書の目的には，次の順序が使いやすい．これは API の実装状況を踏まえた編集上の提案である．</p>
+<table>
+<thead>
+<tr>
+<th>題材</th>
+<th>学べる内容</th>
+<th>作業量の見通し</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ZMod N</code> の DFT と二重変換</td>
+<td>有限和，指標の直交性，線形同値，正規化係数</td>
+<td>測度論なしで始められる</td>
+</tr>
+<tr>
+<td>円周の Fourier 係数と Parseval</td>
+<td>商空間，正規化 Haar 測度，<code>Lp</code>，Hilbert 基底</td>
+<td>既存定理を具体的な関数に適用する演習に向く</td>
+</tr>
+<tr>
+<td>Gaussian の Fourier 変換と反転</td>
+<td>可積分性，積分変換，定理の仮定確認</td>
+<td>実数上の問題として扱いやすい</td>
+</tr>
+<tr>
+<td>Schwartz 空間から <span class="arithmatex">\(L^2\)</span>・<span class="arithmatex">\(\mathcal S'\)</span> へ</td>
+<td>稠密性による延長と双対性による延長の違い</td>
+<td>発展節として実装の構成を追える</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\mathcal F\delta_0=1\)</span> と微分の乗数表示</td>
+<td>超関数を試験関数への作用で捉える</td>
+<td>既存 API で短い完成例を作れる</td>
+</tr>
+<tr>
+<td>GNS とその巡回性</td>
+<td>正線形汎関数，半ノルム，完備化，作用素表現</td>
+<td>表現の構成は利用可能．巡回性まで扱うなら追加証明が必要</td>
+</tr>
+<tr>
+<td>一般 LCA 群・Peter–Weyl</td>
+<td>一般群の調和解析</td>
+<td>現状では完成 API の紹介より，新規形式化の課題に近い</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">固定版で検査済みの短い例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>以下は本調査で作成した利用例であり，Mathlib のソースコードの引用ではない．import 先と対応する宣言の所在は上記の各節を参照．変換の性質を証明する例と，GNS 表現を構成する例を示す．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Analysis.Fourier.ZMod</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Analysis.Fourier.LpSpace</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">open</span><span class="w"> </span><span class="n">MeasureTheory</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kn">open</span><span class="w"> </span><span class="n">scoped</span><span class="w"> </span><span class="n">FourierTransform</span><span class="w"> </span><span class="n">SchwartzMap</span><span class="w"> </span><span class="n">ComplexOrder</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="kd">noncomputable</span><span class="w"> </span><span class="kn">section</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">N</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">[</span><span class="n">NeZero</span><span class="w"> </span><span class="n">N</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ZMod</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℂ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">ZMod.dft</span><span class="w"> </span><span class="o">(</span><span class="n">ZMod.dft</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="bp">↦</span><span class="w"> </span><span class="o">(</span><span class="n">N</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℂ</span><span class="o">)</span><span class="w"> </span><span class="bp">•</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">(</span><span class="bp">-</span><span class="n">j</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="n">ZMod.dft_dft</span><span class="w"> </span><span class="n">f</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℂ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Integrable</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hF</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Integrable</span><span class="w"> </span><span class="o">(</span><span class="n">𝓕</span><span class="w"> </span><span class="n">f</span><span class="o">))</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="n">𝓕</span><span class="bp">⁻</span><span class="w"> </span><span class="o">(</span><span class="n">𝓕</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="n">hc.fourierInv_fourier_eq</span><span class="w"> </span><span class="n">hf</span><span class="w"> </span><span class="n">hF</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Lp</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="n">ℂ</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">‖</span><span class="n">𝓕</span><span class="w"> </span><span class="n">f</span><span class="bp">‖</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">‖</span><span class="n">f</span><span class="bp">‖</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">  </span><span class="n">Lp.norm_fourier_eq</span><span class="w"> </span><span class="n">f</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">𝓕</span><span class="w"> </span><span class="o">(</span><span class="n">TemperedDistribution.delta</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">))</span><span class="w"> </span><span class="bp">=</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="o">(</span><span class="n">volume</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Measure</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="bp">.</span><span class="n">toTemperedDistribution</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">  </span><span class="n">TemperedDistribution.fourier_delta_zero</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">)</span><span class="w"> </span><span class="o">[</span><span class="n">CStarAlgebra</span><span class="w"> </span><span class="n">A</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">PartialOrder</span><span class="w"> </span><span class="n">A</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">StarOrderedRing</span><span class="w"> </span><span class="n">A</span><span class="o">]</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">    </span><span class="o">(</span><span class="n">ω</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="bp">→ₚ</span><span class="o">[</span><span class="n">ℂ</span><span class="o">]</span><span class="w"> </span><span class="n">ℂ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="bp">→⋆ₐ</span><span class="o">[</span><span class="n">ℂ</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">ω.GNS</span><span class="w"> </span><span class="bp">→</span><span class="n">L</span><span class="o">[</span><span class="n">ℂ</span><span class="o">]</span><span class="w"> </span><span class="n">ω.GNS</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">  </span><span class="n">ω.gnsStarAlgHom</span>
+</code></pre></div>
+<h2 id="13">13．調査・再確認の方法<a class="headerlink" href="#13" title="Permanent link">&para;</a></h2>
+<p>ローカルソースを一次資料として，関連するファイルの宣言・仮定を確認した．代表的な宣言と本ノート中の API 名を <code>#check</code> で確認し，掲載した 5 つの <code>example</code> は表示通りの import とコードを抽出して <code>lake env lean</code> により型検査した．いずれも検査は成功し，掲載コードに <code>sorry</code> はない．参照した 42 個のソースパスと 13 個のローカルリンクの実在も確認した．</p>
+<p>再調査の入口となるコマンドは次の通りである．</p>
+<div class="language-sh highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>-C<span class="w"> </span>.lake/packages/mathlib<span class="w"> </span>rev-parse<span class="w"> </span>HEAD
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>git<span class="w"> </span>-C<span class="w"> </span>.lake/packages/mathlib<span class="w"> </span>status<span class="w"> </span>--short
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>rg<span class="w"> </span>--files<span class="w"> </span>.lake/packages/mathlib/Mathlib/Analysis/Fourier
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>rg<span class="w"> </span>--files<span class="w"> </span>.lake/packages/mathlib/Mathlib/Analysis/Distribution
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>rg<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;fourier|Fourier|Plancherel&#39;</span><span class="w"> </span>.lake/packages/mathlib/Mathlib/Analysis
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>rg<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;Pontryagin|Peter.Weyl|Gelfand.Naimark.Segal|char_orthonormal&#39;</span><span class="w"> </span>.lake/packages/mathlib/Mathlib
+</code></pre></div>
+<p>未確認の範囲については，さらに <code>Fejér</code>／<code>Fejer</code>，<code>Dirichlet kernel</code>，<code>Carleson</code>，<code>Hausdorff–Young</code>，<code>matrix coefficient</code>，<code>Plancherel measure</code>，<code>unitary dual</code>，<code>Fourier–Stieltjes</code>，<code>positive definite function</code>，<code>Bochner</code>，群 C*-環などの表記を変えて検索した．検索語の不一致や，別の抽象定理としての実装を見落とす可能性は残るため，「確認できず」と「未実装であることの証明」は区別する．</p>
+<p><strong>古い名前・概説コメントにも注意する．</strong> この版では <code>Mathlib/Analysis/Distribution/FourierSchwartz.lean</code> と <code>Mathlib/MeasureTheory/Measure/CharacteristicFunction.lean</code> は deprecated module である．また，ファイル冒頭に列挙された定理名が改名前のままの場合がある．<code>SchwartzSpace/Fourier.lean</code>，<code>CharacteristicFunction/Basic.lean</code> などの実際の宣言を基準にし，API 名を使用する際は <code>#check</code> するのが確実である．</p>
+<p>固定 commit の外部参照先は <a href="https://github.com/leanprover-community/mathlib4/tree/c5ea00351c28e24afc9f0f84379aa41082b1188f/Mathlib">Mathlib のソースツリー</a>．この調査では Web 経由で固定 commit のページ取得を試みたが取得できなかったため，実装内容の判定は同 commit のローカルソースに基づいている．</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../mathlib-analysis-differential-equations/" class="md-footer__link md-footer__link--prev" aria-label="前: 微分方程式">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                微分方程式
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../mathlib-probilist/" class="md-footer__link md-footer__link--next" aria-label="次: 確率論">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                確率論
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

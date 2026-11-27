@@ -1,0 +1,2340 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="『実践Lean言語入門』のサポートページ．本書のコード，演習問題の解答，正誤情報，Mathlib の調査を掲載します．">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-web/survey/mathlib-probilist-foundations/">
+      
+      
+        <link rel="prev" href="../mathlib-probilist/">
+      
+      
+        <link rel="next" href="../mathlib-statistics/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>確率論の基礎 - 実践Lean言語入門 サポートページ</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mathlib-giry-monadmarkov-kernel" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門 サポートページ" class="md-header__button md-logo" aria-label="実践Lean言語入門 サポートページ" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門 サポートページ
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              確率論の基礎
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門 サポートページ" class="md-nav__button md-logo" aria-label="実践Lean言語入門 サポートページ" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門 サポートページ
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    本書のコード
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    本書のコード
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コードの取得と使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    演習問題の解答
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    演習問題の解答
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    解答について
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 0 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../errata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    正誤情報
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    調査
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    調査
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    調査について
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数解析・作用素論・微分方程式（概要）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-functional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作用素論
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-differential-equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微分方程式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-fourier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fourier 解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-probilist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    確率論
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    確率論の基礎
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    確率論の基礎
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1．通常の確率論との関係
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2．確率・期待値の値域と，全域的な定義
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3giry-monad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3．Giry monad：分布を入力とし，分布を返す操作
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4markov-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4．Markov kernel：入力に依存する分布
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4．Markov kernel：入力に依存する分布">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        合成・周辺化・同時分布
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        圏論的な構造と，乱数による表現
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5．条件付き期待値と正則条件付き分布は区別する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5．条件付き期待値と正則条件付き分布は区別する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        条件付き期待値
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disintegration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        正則条件付き分布と disintegration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib 固有の仮定が表れる箇所
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6．学習順序の提案
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数理統計学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-generated-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生成 AI の利用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1．通常の確率論との関係
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2．確率・期待値の値域と，全域的な定義
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3giry-monad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3．Giry monad：分布を入力とし，分布を返す操作
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4markov-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4．Markov kernel：入力に依存する分布
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4．Markov kernel：入力に依存する分布">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        合成・周辺化・同時分布
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        圏論的な構造と，乱数による表現
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5．条件付き期待値と正則条件付き分布は区別する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5．条件付き期待値と正則条件付き分布は区別する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        条件付き期待値
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disintegration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        正則条件付き分布と disintegration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib 固有の仮定が表れる箇所
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6．学習順序の提案
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mathlib-giry-monadmarkov-kernel">Mathlib の確率論の基礎：測度，Giry monad，Markov kernel<a class="headerlink" href="#mathlib-giry-monadmarkov-kernel" title="Permanent link">&para;</a></h1>
+<p>調査日：2026-09-09．対象：調査時点で本書の開発環境が固定していた Mathlib v4.30.0．版・調査方法は<a href="../mathlib-probilist/">確率論の調査本編</a>を参照．</p>
+<h2 id="1">1．通常の確率論との関係<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p><strong>Mathlib は Kolmogorov の測度論的な確率論を基礎としている．Giry monad や Markov kernel は，その上で分布の合成・条件付き分布などを扱うための構造である．</strong>「測度論の代わりに圏論を公理として採用し，通常の確率空間を使わない」という理解は正確ではない．</p>
+<p>通常の教科書の確率空間 <span class="arithmatex">\((\Omega,\mathcal F,P)\)</span> は，次の組合せで表現する．</p>
+<table>
+<thead>
+<tr>
+<th>数学</th>
+<th>Lean での表現</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>標本空間 <span class="arithmatex">\(\Omega\)</span></td>
+<td><code>Ω : Type*</code></td>
+<td>結果の型</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sigma\)</span>-加法族 <span class="arithmatex">\(\mathcal F\)</span></td>
+<td><code>[MeasurableSpace Ω]</code></td>
+<td>可測集合の構造</td>
+</tr>
+<tr>
+<td>測度 <span class="arithmatex">\(P\)</span></td>
+<td><code>P : Measure Ω</code></td>
+<td>非負拡張実数値の測度</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(\Omega)=1\)</span></td>
+<td><code>[IsProbabilityMeasure P]</code></td>
+<td>測度に追加する性質</td>
+</tr>
+<tr>
+<td>確率変数 <span class="arithmatex">\(X\)</span></td>
+<td><code>X : Ω → E</code> と可測性の仮定</td>
+<td>関数型自体には可測性を含めない</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X\)</span> の分布</td>
+<td><code>P.map X</code></td>
+<td>押し出し測度</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X\)</span> が分布 <span class="arithmatex">\(\nu\)</span> に従う</td>
+<td><code>HasLaw X ν P</code></td>
+<td><code>AEMeasurable X P</code> と <code>P.map X = ν</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P\)</span>-ほとんど確実に <span class="arithmatex">\(Q\)</span></td>
+<td><code>∀ᵐ ω ∂P, Q ω</code></td>
+<td>零集合を除いた主張</td>
+</tr>
+<tr>
+<td>期待値</td>
+<td><code>∫ ω, X ω ∂P</code>，<code>P[X]</code></td>
+<td>Bochner 積分</td>
+</tr>
+<tr>
+<td>条件付き期待値</td>
+<td><code>P[X \| m]</code></td>
+<td>部分 <span class="arithmatex">\(\sigma\)</span>-加法族 <code>m</code> に関する条件付き期待値</td>
+</tr>
+</tbody>
+</table>
+<p>最後の行の <code>\|</code> は表の区切りと衝突しないための Markdown エスケープであり，Lean では単に <code>|</code> と書く．</p>
+<p>出典：<code>Mathlib/MeasureTheory/MeasurableSpace/Defs.lean</code>，<code>Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean</code>，<code>Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean</code>，<code>Mathlib/Probability/HasLaw.lean</code>，<code>Mathlib/Probability/Notation.lean</code>．</p>
+<p><code>MeasureSpace Ω</code> は既定の測度 <code>volume</code> を持つ構造であり，それだけでは確率空間ではない．<code>ℙ</code> や引数を省略した期待値がどの測度を指すかに注意する．複数の分布・母数を扱う統計学では，<code>P</code> を明示すると読みやすい．</p>
+<h2 id="2">2．確率・期待値の値域と，全域的な定義<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<p><code>P s</code> の型は <code>ℝ≥0∞</code>（非負拡張実数，<code>ENNReal</code>）である．確率測度なら有限だが，<code>Measure</code> の定義は無限測度にも共通なのでこの値域を使う．<code>P.real s</code> は実数値への変換である．一方，束ねた型 <code>ProbabilityMeasure Ω</code> の集合への直接適用は <code>ℝ≥0</code> 値である．同じように見える式でも型が異なる．</p>
+<p>確率測度を表す二つの方法には用途の違いがある．</p>
+<ul>
+<li><code>P : Measure Ω</code> と <code>[IsProbabilityMeasure P]</code>：積分，独立性，確率変数に関する定理で広く使う．</li>
+<li><code>P : ProbabilityMeasure Ω</code>：確率測度そのものを空間の点として扱う．弱収束の位相，コンパクト性，<code>ProbabilityMeasure.map</code> などに適する．</li>
+</ul>
+<p>出典：<code>Mathlib/MeasureTheory/Measure/ProbabilityMeasure.lean</code>．</p>
+<p>Lean では関数を全域的に定義するため，数学的に意味を持つ条件から外れた入力にも値がある．特に次を区別する．</p>
+<ul>
+<li>Bochner 積分は非可積分の場合に零を返す．<code>P[X] = 0</code> だけで「平均が存在して零」と読まず，<code>Integrable X P</code> を確認する．非負関数の Lebesgue 積分 <code>∫⁻</code> は <code>ℝ≥0∞</code> 値なので発散を <code>∞</code> として表せる．</li>
+<li><code>variance X P</code> は <code>evariance X P</code> の <code>toReal</code> である．可測な <span class="arithmatex">\(X\notin L^2\)</span> に対して，有限測度の下では <code>evariance</code> は <code>∞</code>，実数値の <code>variance</code> は零になる．有限分散の議論には <code>MemLp X 2 P</code> が重要である．</li>
+<li><code>condExp</code> も，非可積分，部分 <span class="arithmatex">\(\sigma\)</span>-加法族でない，必要な制限測度が <span class="arithmatex">\(\sigma\)</span>-有限でない場合には零を返す定義を持つ．</li>
+<li><code>Measure.map</code> などの操作にも，可測性を満たす場合の意味を保証する補題を適用する必要がある．<code>HasLaw</code> はこの点を扱いやすくする述語である．</li>
+</ul>
+<p>出典：<code>Mathlib/MeasureTheory/Integral/Bochner/Basic.lean</code>，<code>Mathlib/Probability/Moments/Variance.lean</code> の <code>evariance</code>，<code>variance</code>，<code>variance_of_not_memLp</code>，<code>Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.lean</code>．</p>
+<h2 id="3giry-monad">3．Giry monad：分布を入力とし，分布を返す操作<a class="headerlink" href="#3giry-monad" title="Permanent link">&para;</a></h2>
+<p>可測空間 <span class="arithmatex">\(A\)</span> の測度全体 <span class="arithmatex">\(\mathcal M(A)\)</span> に，可測集合 <span class="arithmatex">\(S\subseteq A\)</span> に対する評価写像 <span class="arithmatex">\(\mu\mapsto\mu(S)\)</span> が可測になるような <span class="arithmatex">\(\sigma\)</span>-加法族を入れる．すると「測度に関する測度」も扱える．Mathlib には次の操作がある．</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>数学的意味</th>
+<th>宣言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dirac a</code></td>
+<td>確定値 <span class="arithmatex">\(a\)</span> を分布にする</td>
+<td><code>Measure.dirac</code></td>
+</tr>
+<tr>
+<td><code>map f μ</code></td>
+<td><span class="arithmatex">\(X\sim\mu\)</span> から <span class="arithmatex">\(f(X)\)</span> の分布を作る</td>
+<td><code>Measure.map</code></td>
+</tr>
+<tr>
+<td><code>join M</code></td>
+<td>分布についての分布 <span class="arithmatex">\(M\)</span> を混合する</td>
+<td><code>Measure.join</code></td>
+</tr>
+<tr>
+<td><code>bind μ K</code></td>
+<td>まず <span class="arithmatex">\(a\sim\mu\)</span>，次に <span class="arithmatex">\(b\sim K(a)\)</span> とした結果の分布</td>
+<td><code>Measure.bind</code></td>
+</tr>
+</tbody>
+</table>
+<p>可測集合 <span class="arithmatex">\(S\)</span> に対して，混合と逐次生成はそれぞれ次の式になる．</p>
+<div class="arithmatex">\[
+\operatorname{join}(M)(S)=\int_{\mathcal M(A)}\nu(S)\,M(d\nu),
+\qquad
+\operatorname{bind}(\mu,K)(S)=\int_A K(a,S)\,\mu(da).
+\]</div>
+<p>「確定値を経由しても結果は変わらない」「3段階の生成をどこで括っても同じ分布になる」という性質が monad の単位則・結合則に対応する．<code>dirac_bind</code>，<code>bind_dirac</code>，<code>bind_bind</code> がその具体的な等式であり，可測性の仮定付きで使う．確率論的には反復積分や全確率の公式と結び付く．</p>
+<p><strong>名称の注意：一般に Giry monad といえば確率測度全体を使うが，Mathlib の <code>GiryMonad.lean</code> は全ての測度を対象にしている．</strong> <code>MeasCat.Giry</code> も，この測度関手の圏論的 monad である．確率測度から始め，各入力で確率測度を返す可測な <span class="arithmatex">\(K\)</span> を使えば，<code>isProbabilityMeasure_bind</code> により結果も確率測度になる．「全ての <code>Measure</code> が確率測度」という意味ではない．</p>
+<p>出典：<code>Mathlib/MeasureTheory/Measure/GiryMonad.lean</code>，<code>Mathlib/MeasureTheory/Category/MeasCat.lean</code>，確率測度を保つ結果は <code>Mathlib/MeasureTheory/Measure/ProbabilityMeasure.lean</code>．</p>
+<p>また，これは可測空間と可測写像の圏の monad である．通常のプログラミング用 <code>Monad</code> と同一視して，任意の非可測な関数を <code>bind</code> に渡しても法則が成立すると考えてはいけない．離散分布の <code>PMF</code> には別に Lean の <code>Monad PMF</code> と <code>LawfulMonad PMF</code> の実装がある．出典：<code>Mathlib/Probability/ProbabilityMassFunction/Monad.lean</code>，<code>Mathlib/Probability/ProbabilityMassFunction/Constructions.lean</code>．</p>
+<h2 id="4markov-kernel">4．Markov kernel：入力に依存する分布<a class="headerlink" href="#4markov-kernel" title="Permanent link">&para;</a></h2>
+<p><code>Kernel A B</code> は，関数 <span class="arithmatex">\(K:A\to\mathcal M(B)\)</span> とその可測性を束ねた型である．具体的には，次の二条件を同時に扱う．</p>
+<ol>
+<li>各 <span class="arithmatex">\(a\)</span> に対して <span class="arithmatex">\(S\mapsto K(a,S)\)</span> は <span class="arithmatex">\(B\)</span> 上の測度である．</li>
+<li>各可測集合 <span class="arithmatex">\(S\subseteq B\)</span> に対して <span class="arithmatex">\(a\mapsto K(a,S)\)</span> は可測である．</li>
+</ol>
+<p><code>Kernel A B</code> 自体には全質量1の条件がない．<code>[IsMarkovKernel K]</code> を追加すると，各 <code>K a</code> が確率測度になる．有限状態の遷移確率行列はその特別な場合であり，連続状態の遷移，条件付き分布，母数付き統計モデルにも同じ型が使える．<strong>Markov kernel を使うことは，対象の確率過程が Markov 性を持つと仮定することではない．</strong></p>
+<p>出典：<code>Mathlib/Probability/Kernel/Defs.lean</code> の <code>Kernel</code>，<code>IsMarkovKernel</code>．</p>
+<p>有限性にも段階がある．<code>IsFiniteKernel K</code> は，各点で有限というだけでなく，全入力に共通な全質量の有限上界を要求する．<code>IsSFiniteKernel K</code> は有限 kernel の可算和である．s-finite は通常の <span class="arithmatex">\(\sigma\)</span>-finite と同じ条件ではなく，kernel の合成や積に適した一般化である．確率 kernel はこれらの条件を満たす．</p>
+<h3 id="_1">合成・周辺化・同時分布<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p><code>K : Kernel A B</code>，<code>L : Kernel B C</code>，<code>μ : Measure A</code> とする．</p>
+<table>
+<thead>
+<tr>
+<th>Lean の記法</th>
+<th>出力</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>L ∘ₖ K</code></td>
+<td><code>Kernel A C</code></td>
+<td>入力 <span class="arithmatex">\(a\)</span> から <span class="arithmatex">\(K\)</span>，次に <span class="arithmatex">\(L\)</span> を使う</td>
+</tr>
+<tr>
+<td><code>K ∘ₘ μ</code></td>
+<td><code>Measure B</code></td>
+<td><span class="arithmatex">\(a\sim\mu\)</span>，<span class="arithmatex">\(b\sim K(a)\)</span> の <span class="arithmatex">\(b\)</span> の分布</td>
+</tr>
+<tr>
+<td><code>μ ⊗ₘ K</code></td>
+<td><code>Measure (A × B)</code></td>
+<td>生成した <span class="arithmatex">\(a,b\)</span> を両方保持した同時分布</td>
+</tr>
+<tr>
+<td><code>K ⊗ₖ H</code></td>
+<td>積空間への kernel</td>
+<td><code>H : Kernel (A × B) C</code> を使い，途中の値も保持する</td>
+</tr>
+<tr>
+<td><code>Kernel.deterministic f hf</code></td>
+<td><code>Kernel A B</code></td>
+<td>可測関数 <span class="arithmatex">\(f\)</span> による確定的な出力 <span class="arithmatex">\(\delta_{f(a)}\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="arithmatex">\[
+(L\circ K)(a,S)=\int_B L(b,S)\,K(a,db),
+\qquad
+(\mu\otimes K)(U\times V)=\int_U K(a,V)\,\mu(da).
+\]</div>
+<p>出典：<code>Mathlib/Probability/Kernel/Composition/Comp.lean</code>，<code>Mathlib/Probability/Kernel/Composition/MeasureComp.lean</code>，<code>Mathlib/Probability/Kernel/Composition/MeasureCompProd.lean</code>，<code>Mathlib/Probability/Kernel/Composition/CompProd.lean</code>，<code>Mathlib/Probability/Kernel/Basic.lean</code>．積の一般的な補題では s-finiteness 等の仮定も確認する．</p>
+<p>次は合成を積分として開く例であり，確率に限定せず使える．</p>
+<div class="language-lean highlight"><span class="filename">利用例：Mathlib/Probability/Kernel/Composition/Comp.lean</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Probability.Kernel.Composition.Comp</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">open</span><span class="w"> </span><span class="n">MeasureTheory</span><span class="w"> </span><span class="n">ProbabilityTheory</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">A</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">MeasurableSpace</span><span class="w"> </span><span class="n">A</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">MeasurableSpace</span><span class="w"> </span><span class="n">B</span><span class="o">]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="o">[</span><span class="n">MeasurableSpace</span><span class="w"> </span><span class="n">C</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">K</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Kernel</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">B</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">L</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Kernel</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="n">C</span><span class="o">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">A</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">C</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">MeasurableSet</span><span class="w"> </span><span class="n">s</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="o">(</span><span class="n">L</span><span class="w"> </span><span class="bp">∘ₖ</span><span class="w"> </span><span class="n">K</span><span class="o">)</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">∫⁻</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="bp">∂</span><span class="o">(</span><span class="n">K</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">Kernel.comp_apply&#39;</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">hs</span>
+</code></pre></div>
+<h3 id="_2">圏論的な構造と，乱数による表現<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p><code>Mathlib/Probability/Kernel/Category/SFinKer.lean</code> は可測空間と s-finite kernel の圏を定義し，<code>Mathlib/Probability/Kernel/Category/Stoch.lean</code> は Markov kernel に制限した圏 <code>Stoch</code> を構成する．対象のコピー・破棄を備えた Markov category としての構造も実装されている．通常の期待値や大数の法則を使うために，これらの圏論 API を先に学ぶ必要はない．</p>
+<p>さらに <code>Kernel.exists_measurable_map_eq_unitInterval</code> は，非空な標準 Borel 空間 <span class="arithmatex">\(B\)</span> を出力とする Markov kernel を，共同可測な関数 <span class="arithmatex">\(f:A\times[0,1]\to B\)</span> と一様分布から表せることを示す．これは kernel が「入力と乱数から出力を生成する操作」を表すことの数学的な裏付けである．ただし存在証明から実行可能な乱数生成プログラムがそのまま得られるわけではない．出典：<code>Mathlib/Probability/Kernel/Representation.lean</code>．</p>
+<h2 id="5">5．条件付き期待値と正則条件付き分布は区別する<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<h3 id="_3">条件付き期待値<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p><code>P[X | m]</code> は，部分 <span class="arithmatex">\(\sigma\)</span>-加法族 <code>m</code> に関して可測な関数であり，<code>m</code>-可測な集合 <span class="arithmatex">\(S\)</span> での積分を <span class="arithmatex">\(X\)</span> と一致させる．Mathlib はまず <span class="arithmatex">\(L^2\)</span> の直交射影を構成し，<span class="arithmatex">\(L^1\)</span> の連続線形写像へ拡張し，最後に関数としての代表元を選ぶ．この構成は kernel に依存しない．Banach 空間値も扱う．</p>
+<p>出典：<code>Mathlib/MeasureTheory/Function/ConditionalExpectation/CondexpL2.lean</code>，<code>Mathlib/MeasureTheory/Function/ConditionalExpectation/CondexpL1.lean</code>，<code>Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.lean</code>．主な前提は可積分性，<code>m ≤ m₀</code>，<code>SigmaFinite (P.trim hm)</code> であり，確率測度ならこの有限性の問題は解消される．線形性，塔則，取り出し，Jensen は別の補題として使える．</p>
+<h3 id="disintegration">正則条件付き分布と disintegration<a class="headerlink" href="#disintegration" title="Permanent link">&para;</a></h3>
+<p><code>condDistrib Y X P : Kernel B E</code> は，<span class="arithmatex">\(X:\Omega\to B\)</span> が観測されたときの <span class="arithmatex">\(Y:\Omega\to E\)</span> の分布である．同時分布 <span class="arithmatex">\(\rho\)</span> を</p>
+<div class="arithmatex">\[
+\rho(dx,dy)=\rho_X(dx)K(x,dy)
+\]</div>
+<p>と分解することを disintegration と呼ぶ．Mathlib では <code>ρ.condKernel</code> と <code>Measure.disintegrate</code> によって扱う．</p>
+<p>出典：<code>Mathlib/Probability/Kernel/Disintegration/Basic.lean</code>，<code>Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean</code>，<code>Mathlib/Probability/Kernel/CondDistrib.lean</code>．</p>
+<p>ここでは標準 Borel 空間の仮定が本質的に現れる．これは「ある Polish 空間の Borel 可測構造と同型な可測空間」であり，<span class="arithmatex">\(\mathbb R^d\)</span> や可算離散空間などを含む．有限な同時測度の分解では，条件付けられる値の空間 <span class="arithmatex">\(E\)</span> が <code>StandardBorelSpace</code> かつ非空であることを使う．kernel 自体の分解では，さらに入力の可算性または観測側の可算生成性を <code>CountableOrCountablyGenerated</code> で課す．</p>
+<p>条件付き期待値として <span class="arithmatex">\(P[1_{Y\in S}\mid\sigma(X)]\)</span> を各 <span class="arithmatex">\(S\)</span> について作るだけでは，例外零集合が <span class="arithmatex">\(S\)</span> ごとに異なり，固定した観測値から可算加法的な確率測度が得られるとは限らない．標準 Borel 性は，それらを整合的な一つの kernel にまとめるために使われる．存在・一意性は観測分布に関してほとんど至る所の意味であり，零確率の観測での値まで一意になるわけではない．</p>
+<h3 id="mathlib">Mathlib 固有の仮定が表れる箇所<a class="headerlink" href="#mathlib" title="Permanent link">&para;</a></h3>
+<p><code>condExpKernel P m</code> は，<span class="arithmatex">\(P[X\mid m]\)</span> を kernel による積分で表すためのものであり，標本空間そのものに標準 Borel 性を要求する．その結果，<code>Mathlib/Probability/Independence/Conditional.lean</code> の <code>CondIndepFun</code> 等も，この固定版では標準 Borel な標本空間と有限測度を前提とする．条件付き独立性を単に条件付き期待値の積の等式で定義する教科書の一般性と比較すると，ここは実装上の制約として意識する必要がある．</p>
+<p>対して通常の <code>IndepFun</code>・<code>iIndepFun</code> は，定数 kernel を使う一般の独立性から特殊化されており，標準 Borel 性を要求しない．通常の確率空間の問題を形式化するときは，必要になるまで標準 Borel 性を追加しない方が定理の範囲を保ちやすい．出典：<code>Mathlib/Probability/Independence/Basic.lean</code>，<code>Mathlib/Probability/Kernel/Condexp.lean</code>．</p>
+<p>なお，測度の完備性と標準 Borel 性は別の概念である．「確率空間は完備にしてよい」という教科書の操作が，既存の標準 Borel インスタンスをそのまま保つとは限らない．Mathlib で頻出する <code>AEMeasurable</code> は，厳密な可測性と零集合を除いた可測性を区別して扱うためにも役立つ．</p>
+<h2 id="6">6．学習順序の提案<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p>まず確率空間・確率変数・積分・独立性を通常の測度論の言葉で読み，大数の法則や分散計算を使う．次に <code>Kernel</code> を「入力に依存する分布」として理解し，条件付き分布，同時分布，事後分布へ進むとよい．Giry monad は，その段階で <code>dirac</code>・<code>map</code>・混合・合成の法則を統一して説明する概念として導入できる．</p>
+<p><a href="../mathlib-probilist/">確率論の実装範囲へ戻る</a>／<a href="../mathlib-statistics/">数理統計学の実装範囲</a>．</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../mathlib-probilist/" class="md-footer__link md-footer__link--prev" aria-label="前: 確率論">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                確率論
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../mathlib-statistics/" class="md-footer__link md-footer__link--next" aria-label="次: 数理統計学">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                数理統計学
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2507 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="『実践Lean言語入門』のサポートページ．本書のコード，演習問題の解答，正誤情報，Mathlib の調査を掲載します．">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-web/survey/mathlib-analysis-differential-equations/">
+      
+      
+        <link rel="prev" href="../mathlib-analysis-operators/">
+      
+      
+        <link rel="next" href="../mathlib-fourier/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>微分方程式 - 実践Lean言語入門 サポートページ</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mathlib-odesobolevpde" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門 サポートページ" class="md-header__button md-logo" aria-label="実践Lean言語入門 サポートページ" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門 サポートページ
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              微分方程式
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門 サポートページ" class="md-nav__button md-logo" aria-label="実践Lean言語入門 サポートページ" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門 サポートページ
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    本書のコード
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    本書のコード
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コードの取得と使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/basic/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/practice/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code/appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    演習問題の解答
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    演習問題の解答
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    解答について
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 0 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../answers/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../errata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    正誤情報
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    調査
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    調査
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    調査について
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数解析・作用素論・微分方程式（概要）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-functional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-analysis-operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作用素論
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微分方程式
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微分方程式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1．微分方程式を記述するための微積分
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2ode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2．ODE の解・局所存在
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3．一意性・評価・大域化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3．一意性・評価・大域化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多様体上の ODE もある
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4．試験関数と一般超関数
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5sobolev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5．Sobolev 空間：何が実装されているか
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5．Sobolev 空間：何が実装されているか">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bessel-potential" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全空間上の Bessel potential による定義
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        実装されている主な評価
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gagliardonirenbergsobolev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gagliardo–Nirenberg–Sobolev 不等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        未整備と判断した境界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6．調和関数と具体的な PDE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7laxmilgram-pde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7．Lax–Milgram から PDE の弱解までに必要なもの
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8．この版で取り組みやすい題材
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-fourier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fourier 解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-probilist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    確率論
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-probilist-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    確率論の基礎
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathlib-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数理統計学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-generated-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生成 AI の利用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1．微分方程式を記述するための微積分
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2ode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2．ODE の解・局所存在
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3．一意性・評価・大域化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3．一意性・評価・大域化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多様体上の ODE もある
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4．試験関数と一般超関数
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5sobolev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5．Sobolev 空間：何が実装されているか
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5．Sobolev 空間：何が実装されているか">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bessel-potential" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全空間上の Bessel potential による定義
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        実装されている主な評価
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gagliardonirenbergsobolev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gagliardo–Nirenberg–Sobolev 不等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        未整備と判断した境界
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6．調和関数と具体的な PDE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7laxmilgram-pde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7．Lax–Milgram から PDE の弱解までに必要なもの
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8．この版で取り組みやすい題材
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mathlib-odesobolevpde">Mathlib の微分方程式：ODE・超関数・Sobolev・PDE<a class="headerlink" href="#mathlib-odesobolevpde" title="Permanent link">&para;</a></h1>
+<p><a href="../mathlib-analysis/">調査全体の概要</a>へ戻る．対象は Mathlib v4.30.0，commit <code>c5ea00351c28e24afc9f0f84379aa41082b1188f</code>．</p>
+<h2 id="1">1．微分方程式を記述するための微積分<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>Fréchet 微分は <code>HasFDerivAt</code>，領域内の微分は <code>HasFDerivWithinAt</code>，選ばれた微分の値は <code>fderiv</code>／<code>fderivWithin</code> で扱う．曲線 <code>α : ℝ → E</code> の導関数が <code>v : E</code> であることは <code>HasDerivAt α v t</code> と書ける．ODE を書くのに，値域を有限次元へ制限する必要はない．</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>主な所在</th>
+<th>範囲・注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fréchet 微分，連鎖律，積，高階微分</td>
+<td><code>Mathlib/Analysis/Calculus/FDeriv/</code>，<code>ContDiff/</code></td>
+<td>一般のノルム空間で記述し，定理ごとに完備性等を要求</td>
+</tr>
+<tr>
+<td>逆関数定理</td>
+<td><code>Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean</code>，<code>ContDiff.lean</code></td>
+<td>strict derivative／<span class="arithmatex">\(C^1\)</span> と微分の連続線形同値から局所逆</td>
+</tr>
+<tr>
+<td>陰関数定理</td>
+<td><code>Mathlib/Analysis/Calculus/Implicit.lean</code>，<code>ImplicitFunction/</code></td>
+<td>Banach 空間の局所的な解の表示の基盤</td>
+</tr>
+<tr>
+<td>Taylor 展開</td>
+<td><code>Mathlib/Analysis/Calculus/Taylor.lean</code></td>
+<td>高階微分と剰余の評価</td>
+</tr>
+<tr>
+<td>積分の微分，微積分学の基本定理</td>
+<td><code>Mathlib/MeasureTheory/Integral/Bochner/FundThmCalculus.lean</code>，<code>IntervalIntegral/FundThmCalculus.lean</code></td>
+<td>Banach 空間値の積分を含む</td>
+</tr>
+<tr>
+<td>パラメータ付き積分</td>
+<td><code>Mathlib/Analysis/Calculus/ParametricIntegral.lean</code></td>
+<td>適切な支配条件等の下での微分との交換</td>
+</tr>
+<tr>
+<td>Rademacher</td>
+<td><code>Mathlib/Analysis/Calculus/Rademacher.lean</code></td>
+<td>確認した一般形は有限次元の定義域・値域の Lipschitz 写像</td>
+</tr>
+<tr>
+<td>平滑化，bump，畳み込み</td>
+<td><code>Mathlib/Analysis/Calculus/BumpFunction/</code>，<code>Mathlib/Analysis/Convolution.lean</code></td>
+<td>近似と局所化の材料</td>
+</tr>
+</tbody>
+</table>
+<p>微分の「値」を返す全域関数は，微分不能な場合にも定義される．したがって <code>deriv α t = ...</code> だけで ODE の解を定義するより，<code>HasDerivAt</code>／<code>HasDerivWithinAt</code> を用いて微分可能性も含めて主張する方が明確である．</p>
+<h2 id="2ode">2．ODE の解・局所存在<a class="headerlink" href="#2ode" title="Permanent link">&para;</a></h2>
+<p><code>Mathlib/Analysis/ODE/Basic.lean</code> は時間依存ベクトル場 <code>v : ℝ → E → E</code> に対し，<code>IsIntegralCurve</code>，<code>IsIntegralCurveOn</code>，<code>IsIntegralCurveAt</code> を定義する．解の関数は <code>ℝ → E</code> だが，解の性質を要求する区間・近傍を別に持つ．型が <code>ℝ → E</code> だから大域解というわけではない．</p>
+<p><code>Mathlib/Analysis/ODE/PicardLindelof.lean</code> は <strong>Banach 空間上の時間依存 ODE</strong> に対する Picard–Lindelöf を証明する．仮定は <code>IsPicardLindelof</code> にまとめる．</p>
+<ul>
+<li>空間変数について，閉球上で一様な Lipschitz 定数 <code>K</code> がある．</li>
+<li>時間変数について，対象区間上で連続である．</li>
+<li>ベクトル場のノルムが <code>L</code> 以下である．</li>
+<li>存在区間の長さ，球の半径 <code>a</code>，初期値を動かす半径 <code>r</code> が適合する．</li>
+</ul>
+<p>最後の条件は，実数として</p>
+<div class="arithmatex">\[
+L\max(t_{\max}-t_0,t_0-t_{\min})\le a-r
+\]</div>
+<p>である．<code>K</code> は Lipschitz 定数，<code>L</code> はベクトル場のノルム上界であり，同じ定数ではない．証明は Picard 反復の適切な反復回数が縮小になることを使う．</p>
+<table>
+<thead>
+<tr>
+<th>代表宣言</th>
+<th>得られる結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ODE.picard</code></td>
+<td>初期値と積分から次の曲線を作る Picard 作用素</td>
+</tr>
+<tr>
+<td><code>IsPicardLindelof.exists_eq_forall_mem_Icc_eq_picard</code></td>
+<td>積分方程式を満たす局所解</td>
+</tr>
+<tr>
+<td><code>IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt</code></td>
+<td>閉区間上の微分方程式を満たす局所解</td>
+</tr>
+<tr>
+<td><code>IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith</code></td>
+<td>初期値を動かした解の族と初期値への Lipschitz 依存</td>
+</tr>
+<tr>
+<td><code>IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_continuousOn</code></td>
+<td>初期値・時間を合わせた連続性</td>
+</tr>
+<tr>
+<td><code>IsPicardLindelof.of_contDiffAt_one</code></td>
+<td>自律系の <span class="arithmatex">\(C^1\)</span> 条件から局所的に上記仮定を用意</td>
+</tr>
+</tbody>
+</table>
+<p>区間の端では <code>HasDerivWithinAt</code> を使い，内部では <code>HasDerivAt</code> を取り出せる．解の存在と，一意性は別の定理で与えられる．また，初期値への連続／Lipschitz 依存を確認できたことと，flow の初期値・パラメータに関する高階微分可能性の一般理論が揃うことは区別する．</p>
+<p>次は <span class="arithmatex">\(C^1\)</span> 自律系の局所存在の利用例である．固定版で型検査した．出典：<code>Mathlib/Analysis/ODE/PicardLindelof.lean</code>．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Analysis.ODE.PicardLindelof</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">open</span><span class="w"> </span><span class="n">Set</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">E</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="o">[</span><span class="n">NormedAddCommGroup</span><span class="w"> </span><span class="n">E</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">NormedSpace</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="n">E</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">CompleteSpace</span><span class="w"> </span><span class="n">E</span><span class="o">]</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">E</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">x₀</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">E</span><span class="o">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ContDiffAt</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x₀</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">t₀</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="bp">∃</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">E</span><span class="o">,</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="n">t₀</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">x₀</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">&gt;</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">),</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">      </span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Ioo</span><span class="w"> </span><span class="o">(</span><span class="n">t₀</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">ε</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">t₀</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">ε</span><span class="o">),</span><span class="w"> </span><span class="n">HasDerivAt</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="n">t</span><span class="o">))</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="n">hf.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀</span><span class="w"> </span><span class="n">t₀</span>
+</code></pre></div>
+<h2 id="3">3．一意性・評価・大域化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<p><code>Mathlib/Analysis/ODE/Gronwall.lean</code> には Grönwall 型の微分不等式，近似解同士・厳密解同士の距離評価，一意性がある．代表宣言は <code>norm_le_gronwallBound_of_norm_deriv_right_le</code>，<code>dist_le_of_trajectories_ODE</code>，<code>ODE_solution_unique</code>，<code>ODE_solution_unique_of_mem_Ioo</code> などである．</p>
+<p>主要な評価は定数係数 <code>K</code> と誤差 <code>ε</code> を使う．たとえば初期誤差 <code>δ</code> からの評価関数は，<code>K ≠ 0</code> なら</p>
+<div class="arithmatex">\[
+\delta e^{K(t-a)}+\frac{\varepsilon}{K}\bigl(e^{K(t-a)}-1\bigr)
+\]</div>
+<p>となり，<code>K=0</code> の場合も別に扱う．時間変数に依存する係数のあらゆる積分型 Grönwall 不等式まで一般化されていると解釈しない．<code>DiscreteGronwall.lean</code> には離散時間の漸化不等式の評価もあるが，それ自体は数値 ODE solver の実装ではない．</p>
+<p><code>Transform.lean</code> は時間の平行移動・スケーリングや定数解などを扱う．有界作用素 <code>A</code> による自律線形方程式は，Banach 代数の指数とその微分を組み合わせる候補になる．所在は <code>Mathlib/Analysis/Normed/Algebra/Exponential.lean</code> と <code>Mathlib/Analysis/SpecialFunctions/Exponential.lean</code>．非自律線形系の基本解行列・変分定数法の一般パッケージは確認できなかった．</p>
+<h3 id="ode">多様体上の ODE もある<a class="headerlink" href="#ode" title="Permanent link">&para;</a></h3>
+<p><code>Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean</code> は，<span class="arithmatex">\(C^1\)</span> ベクトル場の局所積分曲線の存在・一意性を扱う．境界なし多様体の系と，内点条件を明示した版がある．境界を横切る場合の一般的な取扱いは TODO とされる．</p>
+<p><code>UniformTime.lean</code> の <code>exists_isMIntegralCurve_of_isMIntegralCurveOn</code> は，全ての初期点に共通の <code>ε&gt;0</code> で局所解が存在することを仮定し，それをつないで大域積分曲線を作る．したがって，「大域存在の結果が一切ない」というのは不正確である．一方，この定理は共通の存在時間を要求し，任意の局所 Lipschitz ベクトル場の大域存在を与えるものではない．</p>
+<p><code>Mathlib/Dynamics/Flow.lean</code> の抽象的な flow の定義も存在するが，抽象 flow と微分方程式から構成された最大 flow は同一ではない．この固定版では一般の最大存在区間・爆発代替，Peano 型の連続性だけによる存在，Carathéodory 解，Lyapunov 安定性，Hartman–Grobman，Runge–Kutta／Euler 法の包括的な理論は確認できなかった．</p>
+<h2 id="4">4．試験関数と一般超関数<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>「Mathlib にあるのは緩増加超関数だけ」という認識は，この版には当てはまらない．一般超関数も定義され，基本的な演算がある．ただし，Schwartz 空間・緩増加超関数の API の方が充実している．</p>
+<table>
+<thead>
+<tr>
+<th>空間・操作</th>
+<th>内容</th>
+<th>所在</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定コンパクト台の <span class="arithmatex">\(C^n\)</span> 関数</td>
+<td>半ノルムによる位相を備えた試験関数の基盤</td>
+<td><code>Mathlib/Analysis/Distribution/ContDiffMapSupportedIn.lean</code></td>
+</tr>
+<tr>
+<td>開集合上の試験関数</td>
+<td><code>TestFunction Ω F n</code>，<code>𝓓^{n}(Ω,F)</code>，<code>𝓓(Ω,F)</code></td>
+<td><code>Mathlib/Analysis/Distribution/TestFunction.lean</code></td>
+</tr>
+<tr>
+<td>一般超関数</td>
+<td><code>Distribution Ω F n</code>，<code>𝓓'^{n}(Ω,F)</code></td>
+<td><code>Mathlib/Analysis/Distribution/Distribution.lean</code></td>
+</tr>
+<tr>
+<td>Schwartz 空間</td>
+<td><code>SchwartzMap</code>，微分・減衰・位相・積分</td>
+<td><code>Mathlib/Analysis/Distribution/SchwartzSpace.lean</code></td>
+</tr>
+<tr>
+<td>緩増加超関数</td>
+<td><code>TemperedDistribution</code>，微分・Fourier・Laplacian など</td>
+<td><code>Mathlib/Analysis/Distribution/TemperedDistribution.lean</code></td>
+</tr>
+</tbody>
+</table>
+<p>試験関数は ambient space 全体の関数として持ち，コンパクト台が開集合 <code>Ω</code> に含まれることを条件にする．その位相は，固定コンパクト台の空間からの局所凸な帰納極限として定義される．</p>
+<p>一般超関数の定義は，概念的には</p>
+<div class="arithmatex">\[
+\mathcal D'^{,n}(\Omega;F)
+=\mathcal L_c\bigl(\mathcal D^{,n}(\Omega;\mathbb R),F\bigr)
+\]</div>
+<p>であり，<strong>実数値試験関数からの実線形連続写像</strong>を使う．複素値の場合も <code>F=ℂ</code> とする．位相はコンパクト集合上一様収束であり，緩増加超関数側の各点収束の位相と同じだと仮定しない．冒頭の数学的解説にある位相の同値性の説明を，全てこのファイル内で証明済みの定理として数えない．</p>
+<p>一般超関数に確認した操作は，値域の連続線形写像による <code>Distribution.mapCLM</code>，Dirac delta <code>Distribution.delta</code>，分布微分 <code>Distribution.lineDerivCLM</code> である．後者は</p>
+<div class="arithmatex">\[
+(\partial_v T)(\varphi)=-T(\partial_v\varphi)
+\]</div>
+<p>という双対性で定義される．有限次数の場合は微分に応じた試験関数の正則性条件が必要であり，不適切な次数の組では零写像を返す定義になっている．<code>n=k=⊤</code> の通常の超関数には方向微分の記法がある．</p>
+<p><code>TestFunction.integralAgainstBilinCLM</code> は局所可積分な関数との積分 pairing を作るための基盤である．さらに <code>Mathlib/Analysis/Distribution/AEEqOfIntegralContDiff.lean</code> には，全ての滑らかなコンパクト台関数に対する積分が零なら元の局所可積分関数は a.e. 零となる <code>ae_eq_zero_of_integral_contDiff_smul_eq_zero</code> などがある．</p>
+<p>一方，一般超関数の制限・貼合せ・pushforward・畳み込み・核定理などの体系を完成済みとは確認できない．<code>Distribution.lean</code> 自体も理論の拡張を今後の課題とし，Schwartz 核定理を将来の目標として挙げる．</p>
+<h2 id="5sobolev">5．Sobolev 空間：何が実装されているか<a class="headerlink" href="#5sobolev" title="Permanent link">&para;</a></h2>
+<h3 id="bessel-potential">全空間上の Bessel potential による定義<a class="headerlink" href="#bessel-potential" title="Permanent link">&para;</a></h3>
+<p><code>Mathlib/Analysis/Distribution/Sobolev.lean</code> の <code>TemperedDistribution.MemSobolev s p u</code> は，有限次元実内積空間 <span class="arithmatex">\(E\)</span> 上の緩増加超関数に対して定義される．</p>
+<div class="arithmatex">\[
+J^s u=\mathcal F^{-1}\!\left((1+|\xi|^2)^{s/2}\,\mathcal F u\right)
+\]</div>
+<p>が <code>Lp F p volume</code> の元として表現できる，という <strong>所属述語</strong>である．<code>s : ℝ</code>，<code>p : ℝ≥0∞</code>，<code>p≥1</code> を扱う．値域 <code>F</code> は複素 Banach 空間で，後半の主要評価は複素 Hilbert 空間に限る．</p>
+<p>これを，「一般開集合 <code>Ω</code> 上の <span class="arithmatex">\(W^{k,p}(\Omega)\)</span> がノルム空間として束ねられ，完備性や境界条件の API まである」と解釈してはいけない．このファイルではまず全空間上の Bessel potential 空間への所属を表している．</p>
+<p>Fourier の正規化のため，この <code>J^s</code> は</p>
+<div class="arithmatex">\[
+\bigl(1-(2\pi)^{-2}\Delta\bigr)^{s/2}
+\]</div>
+<p>に対応する．別の正規化の教科書と定数を照合する必要がある．Fourier と超関数の詳細は <a href="../mathlib-fourier/">Fourier 調査</a>を参照．</p>
+<h3 id="_1">実装されている主な評価<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>宣言</th>
+<th>対象・結論</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TemperedDistribution.besselPotential</code></td>
+<td><code>J^s</code> を緩増加超関数の連続線形作用素として定義</td>
+</tr>
+<tr>
+<td><code>SchwartzMap.memSobolev</code></td>
+<td>Schwartz 関数は各 <code>s</code> と <code>p≥1</code> に属する</td>
+</tr>
+<tr>
+<td><code>memSobolev_iff_exists_smulLeftCLM_fourier</code></td>
+<td><code>p=2</code> で重み付き Fourier 変換が <span class="arithmatex">\(L^2\)</span> に属するという特徴付け</td>
+</tr>
+<tr>
+<td><code>MemSobolev.fourier_memL1</code></td>
+<td><code>2s &gt; dim E</code> のとき Fourier 変換が <span class="arithmatex">\(L^1\)</span> で表現できる</td>
+</tr>
+<tr>
+<td><code>MemSobolev.mono</code></td>
+<td><code>p=2</code> で正則性指数を下げられる</td>
+</tr>
+<tr>
+<td><code>MemSobolev.lineDerivOp</code></td>
+<td><code>p=2</code> で方向微分は指数を1下げる</td>
+</tr>
+<tr>
+<td><code>MemSobolev.laplacian</code></td>
+<td><code>p=2</code> で Laplacian は指数を2下げる</td>
+</tr>
+<tr>
+<td><code>MemSobolev.fourierMultiplierCLM_of_bounded</code></td>
+<td>有界かつ <code>HasTemperateGrowth</code> な記号の Fourier multiplier は <code>p=2</code> の正則性を保つ</td>
+</tr>
+</tbody>
+</table>
+<p><code>SchwartzMap.memSobolev</code> 以外の短い名前は <code>TemperedDistribution</code> namespace 内にある．ファイル冒頭に出る <code>memSobolev_two_iff_fourier</code> という説明上の名前ではなく，実際の宣言 <code>memSobolev_iff_exists_smulLeftCLM_fourier</code> を確認した．</p>
+<p>ここでの有界記号の結果は <strong>Fourier 側の乗算</strong>であり，任意の有界関数による実空間の積 <code>g u</code> が同じ Sobolev 正則性を保つ，という意味ではない．また，任意の粗い有界可測記号や一般の <span class="arithmatex">\(L^p\)</span> multiplier 定理まで含むわけではない．</p>
+<p><code>fourier_memL1</code> は Sobolev 埋込みへ進む重要な計算だが，その結論自体は Fourier 変換の <span class="arithmatex">\(L^1\)</span> 表現である．一般領域上の全ての Sobolev 埋込みを一括で返す定理ではない．</p>
+<h3 id="gagliardonirenbergsobolev">Gagliardo–Nirenberg–Sobolev 不等式<a class="headerlink" href="#gagliardonirenbergsobolev" title="Permanent link">&para;</a></h3>
+<p>別系統として <code>Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean</code> がある．実有限次元空間上のコンパクト台を持つ <span class="arithmatex">\(C^1\)</span> 関数に対し，典型的には <span class="arithmatex">\(1\le p&lt;n\)</span>，<span class="arithmatex">\(1/p^*=1/p-1/n\)</span> のとき</p>
+<div class="arithmatex">\[
+\|u\|_{L^{p^*}}\le C\|Du\|_{L^p}
+\]</div>
+<p>という評価を与える．代表宣言は <code>MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq</code>．値域が実 Hilbert 空間の版は <code>_of_eq_inner</code>，<span class="arithmatex">\(L^1\)</span> 微分の版は <code>_one</code> である．指数を緩めた版には台に依存する定数も現れる．</p>
+<p>この不等式の存在は重要だが，対象は古典微分を持つ関数である．密度を用いて弱微分で定義した <span class="arithmatex">\(W^{1,p}\)</span> 全体へ延長する段階，境界条件を持つ部分空間へ制限する段階は，別の実装課題として扱う必要がある．</p>
+<h3 id="_2">未整備と判断した境界<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>次の体系・主要定理は，関連ソースと全文検索では確認できなかった．</p>
+<ul>
+<li>一般開集合の弱微分による <span class="arithmatex">\(W^{k,p}(\Omega)\)</span>，<span class="arithmatex">\(W^{1,p}_0(\Omega)\)</span> の体系とノルム・完備性．</li>
+<li>Lipschitz 領域の拡張作用素，境界の跡，跡の kernel と零境界条件の同定．</li>
+<li>一般の Poincaré 不等式，Rellich–Kondrachov のコンパクト埋込み，Morrey 型埋込みの体系．</li>
+<li>Besov／Triebel–Lizorkin 空間とその一般理論．</li>
+</ul>
+<p>これは全空間上の所属述語や <span class="arithmatex">\(C^1_c\)</span> に対する不等式の不在を意味しない．どの空間とどの定理文を欲しいかまで指定する必要がある．</p>
+<h2 id="6-pde">6．調和関数と具体的な PDE<a class="headerlink" href="#6-pde" title="Permanent link">&para;</a></h2>
+<p><code>Mathlib/Analysis/InnerProductSpace/Laplacian.lean</code> は，実有限次元内積空間の2階微分から Laplacian を定義し，正規直交基底による和の公式を示す．<code>Harmonic/Basic.lean</code> の <code>InnerProductSpace.HarmonicAt</code> は，<span class="arithmatex">\(C^2\)</span> 性と近傍での Laplacian の消滅を含む．分布の意味で調和であるという述語とは異なる．</p>
+<table>
+<thead>
+<tr>
+<th>結果</th>
+<th>確認した範囲</th>
+<th>所在</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>調和性の基本演算</td>
+<td>有限次元の実内積空間，ベクトル値を含む基礎</td>
+<td><code>Mathlib/Analysis/InnerProductSpace/Harmonic/</code></td>
+</tr>
+<tr>
+<td>平均値性質</td>
+<td>複素平面上の円周平均</td>
+<td><code>Mathlib/Analysis/Complex/Harmonic/MeanValue.lean</code></td>
+</tr>
+<tr>
+<td>Poisson 積分表示</td>
+<td>複素平面の円板上の実数値調和関数</td>
+<td><code>Mathlib/Analysis/Complex/Harmonic/Poisson.lean</code></td>
+</tr>
+<tr>
+<td>Liouville</td>
+<td>複素平面全体の有界調和関数は定数</td>
+<td><code>Mathlib/Analysis/Complex/Harmonic/Liouville.lean</code></td>
+</tr>
+</tbody>
+</table>
+<p>Poisson 積分表示の代表宣言は <code>InnerProductSpace.HarmonicContOnCl.circleAverage_poissonKernel_smul</code>．これは <strong>すでに調和である関数の表示</strong>であり，任意の境界データに対する一般領域の Dirichlet 問題の解の存在をそのまま与える定理ではない．</p>
+<p>一般の Poisson 方程式，熱方程式，波動方程式，Schrödinger 方程式，Navier–Stokes 方程式について，関数空間・初期境界条件・存在・一意性・正則性をまとめた標準的パッケージは確認できなかった．Gaussian，Fourier，畳み込み，Laplacian などの材料はあるが，それらを結び付けた解の理論とは区別する．</p>
+<h2 id="7laxmilgram-pde">7．Lax–Milgram から PDE の弱解までに必要なもの<a class="headerlink" href="#7laxmilgram-pde" title="Permanent link">&para;</a></h2>
+<p>抽象的な実 Hilbert 空間の Lax–Milgram は利用できる．所在：<code>Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean</code>．しかし，たとえば</p>
+<div class="arithmatex">\[
+-\Delta u=f\ \text{in }\Omega,\qquad u|_{\partial\Omega}=0
+\]</div>
+<p>を扱うには，少なくとも以下の接続が必要になる．</p>
+<table>
+<thead>
+<tr>
+<th>接続</th>
+<th>この調査から見た状況</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解空間 <span class="arithmatex">\(H^1_0(\Omega)\)</span> と弱微分，完備性</td>
+<td>一般領域の体系は確認できず</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(B(u,v)=\int_\Omega\nabla u\cdot\nabla v\)</span> の定義と有界性</td>
+<td>Bochner 積分，<span class="arithmatex">\(L^2\)</span>，pairing はある．解空間との接続が必要</td>
+</tr>
+<tr>
+<td>Poincaré 型評価から coercivity</td>
+<td>一般領域の標準定理は確認できず</td>
+</tr>
+<tr>
+<td>線形汎関数 <span class="arithmatex">\(v\mapsto\int_\Omega f v\)</span> の連続性</td>
+<td>Hölder pairing が材料になる</td>
+</tr>
+<tr>
+<td>抽象変分問題の一意解</td>
+<td>実 Hilbert 空間の Lax–Milgram で対応可能</td>
+</tr>
+<tr>
+<td>分布解との一致，境界条件，正則性向上</td>
+<td>一般的な楕円型 PDE の理論は確認できず</td>
+</tr>
+</tbody>
+</table>
+<p>これは不在の定理を推測して列挙した実装予定表ではなく，<strong>既存の抽象定理と，具体的な PDE の教科書的証明の間に残る作業</strong>の整理である．領域を区間やトーラスに限定したり，滑らかな明示解の検証から始めたりすれば，必要な開発量は変わる．</p>
+<p>また，抽象発展方程式を強連続半群で解く方向には，非有界生成作用素の理論が必要となる．この固定版で Hille–Yosida や Lumer–Phillips は確認できず，その境界は <a href="../mathlib-analysis-operators/">作用素論編</a>に記載した．</p>
+<h2 id="8">8．この版で取り組みやすい題材<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<p>調査結果から，既存 API を使う実例としては，Banach 空間の局所 ODE，Grönwall による一意性・解の比較，実 Hilbert 空間の抽象変分問題，Schwartz 関数や緩増加超関数の微分と Fourier 変換，滑らかなコンパクト台関数の Sobolev 型評価が候補になる．</p>
+<p>一般領域の楕円型境界値問題，非有界生成作用素による放物型方程式，弱解のコンパクト性から存在を示す非線形 PDE は，既存 API の紹介だけでは完結しにくい．関数空間・位相・境界条件の定義と，評価・極限操作の橋渡しそのものを形式化する研究開発課題として捉えるのが適切である．</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../mathlib-analysis-operators/" class="md-footer__link md-footer__link--prev" aria-label="前: 作用素論">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                作用素論
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../mathlib-fourier/" class="md-footer__link md-footer__link--next" aria-label="次: Fourier 解析">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                Fourier 解析
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
